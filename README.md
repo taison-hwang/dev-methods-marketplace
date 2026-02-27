@@ -9,7 +9,7 @@
 ### Step 1: Add the marketplace
 ```bash
 # In Claude Code
-/plugin marketplace add YOUR_GITHUB_USERNAME/dev-methods-marketplace
+/plugin marketplace add taison-hwang/dev-methods-marketplace
 ```
 
 ### Step 2: Install the plugin

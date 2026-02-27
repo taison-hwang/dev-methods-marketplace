@@ -1,0 +1,75 @@
+# Coding Conventions — {{PROJECT_NAME}}
+
+> VibeCMMI OPD (AI Coding Standards) — Changes to this file are automatically reflected across all agents.
+
+## General Rules
+
+### Language & Formatting
+- Code and comments: English
+- Documentation (Specs, ADRs, README): English
+- Indentation: 2 spaces (JS/TS), 4 spaces (Python)
+
+### Naming
+- Variables/functions: `camelCase`
+- Classes/types/interfaces: `PascalCase`
+- Constants: `UPPER_SNAKE_CASE`
+- Files: `kebab-case.ts` (components: `PascalCase.tsx`)
+- DB tables/columns: `snake_case`
+
+### File Structure
+- One primary export per file
+- Max file length: 300 lines (consider splitting if exceeded)
+- Import order: external libraries → internal modules → relative paths → types
+
+## Frontend Rules
+
+### React
+- Functional components only (no class components)
+- Props types defined as `interface`
+- Custom hooks prefixed with `use`
+- State management: React Context + useReducer (small), Zustand (large)
+
+### Styling
+- TailwindCSS utility classes
+- No inline styles
+- No per-component CSS files (use Tailwind)
+
+## Backend Rules
+
+### API
+- RESTful design principles
+- Response format: `{ data: T }` (success), `{ error: { code: string, message: string } }` (failure)
+- Input validation required for all endpoints
+- No stack traces in production error responses
+
+### Database
+- No raw SQL (use ORM/Query Builder)
+- Schema changes via migrations only
+- Index columns used in WHERE/JOIN
+
+## Security Rules
+- No hardcoded secrets — use environment variables
+- No direct user input in SQL/HTML
+- No `eval()`, `innerHTML`, `dangerouslySetInnerHTML` (ADR required if unavoidable)
+- CORS: explicitly specify allowed domains
+
+## AI Coding Rules
+- No hallucinated package imports (verify existence first)
+- No `TODO` comments as implementation substitutes (implement or create Issue)
+- No excessive comments (if code is clear, comments are unnecessary)
+- No unused code/imports
+- No unrequested feature additions (scope creep prevention)
+
+## Forbidden Patterns
+```
+❌ any type usage (use // @ts-expect-error + reason comment if unavoidable)
+❌ console.log in production code
+❌ Hardcoded magic numbers (extract to constants)
+❌ Swallowed errors in try-catch (minimum: log the error)
+❌ Callback nesting > 3 levels (use async/await)
+```
+
+---
+
+> This file is the Reviewer agent's primary reference for code reviews.
+> New rules derived from CAR (root cause analysis) are added here.

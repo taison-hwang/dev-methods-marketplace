@@ -1,0 +1,30 @@
+{
+  "name": "dev-methods-marketplace",
+  "owner": {
+    "name": "VibeCMMI",
+    "email": "your-email@example.com"
+  },
+  "metadata": {
+    "description": "Development methodologies marketplace for AI-assisted software engineering. A curated collection of methodology plugins including VibeCMMI and more.",
+    "version": "1.0.0",
+    "pluginRoot": "./plugins"
+  },
+  "plugins": [
+    {
+      "name": "vibecmmi",
+      "source": "./plugins/vibecmmi",
+      "description": "Complete VibeCMMI methodology plugin. 9 specialized agents, 5 skills, 3 slash commands, 4 hooks, and 7 templates. A lightweight CMMI-inspired framework for AI-assisted development.",
+      "version": "1.1.0",
+      "author": {
+        "name": "VibeCMMI"
+      },
+      "category": "methodology",
+      "keywords": [
+        "vibecmmi", "cmmi", "sdlc", "quality", "methodology",
+        "agents", "verification", "validation", "architecture", "contract-first"
+      ],
+      "tags": ["methodology", "quality-assurance", "agent-team", "subagent"],
+      "strict": true
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+# Project Scope — {{PROJECT_NAME}}
+
+## Project Purpose
+{{PROJECT_PURPOSE}}
+
+## Feature Scope
+
+### In Scope
+1. {{FEATURE_1}}
+2. {{FEATURE_2}}
+3. {{FEATURE_3}}
+
+### Out of Scope
+1. {{EXCLUDED_1}}
+2. {{EXCLUDED_2}}
+
+## Target Users
+{{TARGET_USERS}}
+
+## Success Criteria
+- {{SUCCESS_CRITERIA_1}}
+- {{SUCCESS_CRITERIA_2}}
+
+## VibeCMMI Target Level
+- **Level 2** (default): Traceability, contracts, baseline management
+- **Level 3** (goal): Quantitative metrics, automated quality gates, CAR
+
+## Constraints
+- Timeline: {{TIMELINE}}
+- Technical: {{TECH_CONSTRAINTS}}
+- Team: {{TEAM_CONSTRAINTS}}
+
+---
+
+> ⚠️ Update this document first and obtain human approval before any scope change.
+> AI agents will not implement features outside the scope defined here.

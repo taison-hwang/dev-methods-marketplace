@@ -1,0 +1,46 @@
+# Risk Register — {{PROJECT_NAME}}
+
+> VibeCMMI RSKM (AI Risk Radar)
+
+## Active Risks
+
+| # | Risk | Severity | Likelihood | Impact | Mitigation | Owner | Status |
+|---|------|----------|------------|--------|------------|-------|--------|
+| R-001 | {{Risk description}} | High/Medium/Low | High/Medium/Low | {{Impact}} | {{Strategy}} | {{Owner}} | Open |
+
+## Severity Scale
+
+| Level | Technical Impact | Business Impact |
+|-------|-----------------|-----------------|
+| **Critical** | Full system outage | Service disruption |
+| **High** | Core feature failure | Severe UX degradation |
+| **Medium** | Partial feature failure | Inconvenient but workaround exists |
+| **Low** | Minimal impact | Nearly no effect |
+
+## AI-Specific Risk Categories
+
+### Hallucination Risks
+- Non-existent package imports
+- Incorrect API usage
+- Calls to non-existent functions/methods
+
+### Scope Creep Risks
+- Unrequested feature additions
+- Over-abstraction
+- Unnecessary optimizations
+
+### Security Risks
+- Dependency vulnerabilities
+- Secret exposure
+- Improper permission settings
+
+## Resolved Risks
+
+| # | Risk | Resolved Date | Resolution |
+|---|------|---------------|------------|
+| | | | |
+
+---
+
+> Updated by Planner with Security Auditor findings.
+> Baseline Gate checks this document before deployment.

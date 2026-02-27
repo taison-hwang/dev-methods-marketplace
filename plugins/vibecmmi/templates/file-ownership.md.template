@@ -1,0 +1,43 @@
+# File Ownership Map — {{PROJECT_NAME}}
+
+> VibeCMMI Agent Team parallel implementation — directory ownership to prevent file conflicts
+
+## Default Ownership
+
+| Role | Owned Directories | Permission | Description |
+|------|-------------------|------------|-------------|
+| backend | `src/api/**` | read+write | API routes, controllers |
+| backend | `src/services/**` | read+write | Business logic |
+| backend | `src/db/**` | read+write | DB-related code |
+| backend | `prisma/**` | read+write | DB migrations, schema |
+| frontend | `src/components/**` | read+write | UI components |
+| frontend | `src/pages/**` | read+write | Pages |
+| frontend | `src/hooks/**` | read+write | Custom hooks |
+| frontend | `src/styles/**` | read+write | Styles |
+| tester | `tests/**` | read+write | Test code |
+| tester | `__tests__/**` | read+write | Test code |
+| architect | `contracts/**` | read+write | Interface contracts |
+| shared | `CONVENTIONS.md` | read-only | Coding standards |
+| shared | `docs/**` | read-only | Documents (except agent-specific outputs) |
+
+## Feature-Specific Ownership
+
+### SPEC-{{NNN}}: {{Feature Name}}
+
+| Role | Owned Directories | Description |
+|------|-------------------|-------------|
+| backend | `src/api/{{feature}}/**` | {{Feature}} API |
+| backend | `src/services/{{feature}}/**` | {{Feature}} business logic |
+| frontend | `src/components/{{feature}}/**` | {{Feature}} UI components |
+| frontend | `src/pages/{{feature}}/**` | {{Feature}} pages |
+
+## Rules
+1. Agent Team teammates modify only their owned directories
+2. Unclear ownership → ask Planner
+3. Shared file modifications → coordinate through Planner
+4. `contracts/` is Hook-protected — Architect only
+
+---
+
+> This document is created/updated by the Architect during the DESIGN phase.
+> The Planner references it when generating Agent Team spawn prompts.

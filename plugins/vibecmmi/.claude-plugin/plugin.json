@@ -1,0 +1,10 @@
+{
+  "name": "vibecmmi",
+  "version": "1.1.0",
+  "description": "VibeCMMI: A lightweight CMMI-inspired framework for AI-assisted software development. 9 specialized agents, 6-phase SDLC, and automated quality gates.",
+  "author": {
+    "name": "VibeCMMI"
+  },
+  "homepage": "https://github.com/vibecmmi/claude-code-plugin",
+  "keywords": ["vibecmmi", "cmmi", "sdlc", "quality", "methodology", "agents"]
+}

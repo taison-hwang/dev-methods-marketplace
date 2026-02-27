@@ -1,0 +1,27 @@
+# Traceability Matrix — {{PROJECT_NAME}}
+
+> VibeCMMI REQM (Vibe Traceability) — Requirement → Issue → Contract → Code → Test tracking
+
+## Matrix
+
+| Spec | Issue | Contract | Source File | Test | VER | VAL | Status |
+|------|-------|----------|-------------|------|-----|-----|--------|
+| SPEC-001 | #1, #2 | contracts/user.ts | src/api/users.ts | tests/users.test.ts | ✅ | ✅ | Done |
+| | | | | | | | |
+
+## Status Definitions
+- **Pending**: Spec written, implementation not started
+- **In Progress**: Implementation underway
+- **Verifying**: VER/VAL in progress
+- **Done**: VER + VAL both passed
+- **Blocked**: Blocker exists
+
+## Orphan Check
+- Issues without Spec: {{list if any}}
+- Code changes without Issue: {{list if any}}
+- Implementation without tests: {{list if any}}
+
+---
+
+> Updated by Spec Writer during SPECIFY phase.
+> Updated by Tester during VERIFY phase with VER/VAL results.

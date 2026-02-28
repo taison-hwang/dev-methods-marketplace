@@ -29,6 +29,7 @@ my-project/
 │   ├── SCOPE.md                      ← Project scope
 │   ├── CONVENTIONS.md                ← Coding standards
 │   ├── contracts/                    ← Interface contracts
+│   ├── hooks/                        ← Hook scripts (4)
 │   └── docs/
 │       ├── architecture.md
 │       ├── traceability.md

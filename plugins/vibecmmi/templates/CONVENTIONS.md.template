@@ -1,19 +1,24 @@
 # Coding Conventions — {{PROJECT_NAME}}
 
 > VibeCMMI OPD (AI Coding Standards) — Changes to this file are automatically reflected across all agents.
+> This file is auto-generated based on the selected tech stack. Customize as needed.
+
+## Tech Stack
+- Frontend: {{FE_STACK}}
+- Backend: {{BE_STACK}}
+- Database: {{DB_STACK}}
+- Deployment: {{DEPLOY_STACK}}
 
 ## General Rules
 
 ### Language & Formatting
 - Code and comments: English
 - Documentation (Specs, ADRs, README): English
-- Indentation: 2 spaces (JS/TS), 4 spaces (Python)
+- Indentation: follow language/framework convention
 
 ### Naming
-- Variables/functions: `camelCase`
-- Classes/types/interfaces: `PascalCase`
-- Constants: `UPPER_SNAKE_CASE`
-- Files: `kebab-case.ts` (components: `PascalCase.tsx`)
+- Follow the primary language's idiomatic naming conventions
+- Constants: `UPPER_SNAKE_CASE` (universal)
 - DB tables/columns: `snake_case`
 
 ### File Structure
@@ -22,35 +27,25 @@
 - Import order: external libraries → internal modules → relative paths → types
 
 ## Frontend Rules
-
-### React
-- Functional components only (no class components)
-- Props types defined as `interface`
-- Custom hooks prefixed with `use`
-- State management: React Context + useReducer (small), Zustand (large)
-
-### Styling
-- TailwindCSS utility classes
-- No inline styles
-- No per-component CSS files (use Tailwind)
+<!-- Remove this section if no frontend ({{FE_STACK}} = N/A) -->
+<!-- Auto-fill with conventions matching {{FE_STACK}} -->
 
 ## Backend Rules
+<!-- Auto-fill with conventions matching {{BE_STACK}} -->
 
 ### API
-- RESTful design principles
-- Response format: `{ data: T }` (success), `{ error: { code: string, message: string } }` (failure)
 - Input validation required for all endpoints
 - No stack traces in production error responses
 
 ### Database
-- No raw SQL (use ORM/Query Builder)
+<!-- Remove this section if no database ({{DB_STACK}} = N/A) -->
 - Schema changes via migrations only
 - Index columns used in WHERE/JOIN
 
 ## Security Rules
 - No hardcoded secrets — use environment variables
 - No direct user input in SQL/HTML
-- No `eval()`, `innerHTML`, `dangerouslySetInnerHTML` (ADR required if unavoidable)
+- No `eval()` or equivalent dynamic code execution
 - CORS: explicitly specify allowed domains
 
 ## AI Coding Rules
@@ -61,13 +56,7 @@
 - No unrequested feature additions (scope creep prevention)
 
 ## Forbidden Patterns
-```
-❌ any type usage (use // @ts-expect-error + reason comment if unavoidable)
-❌ console.log in production code
-❌ Hardcoded magic numbers (extract to constants)
-❌ Swallowed errors in try-catch (minimum: log the error)
-❌ Callback nesting > 3 levels (use async/await)
-```
+<!-- Auto-fill with patterns specific to {{BE_STACK}} and {{FE_STACK}} -->
 
 ---
 

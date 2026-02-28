@@ -18,7 +18,7 @@ def main():
     stop_reason = input_data.get("stop_reason", "normal")
 
     project_dir = os.environ.get("CLAUDE_PROJECT_DIR", os.getcwd())
-    metrics_dir = os.path.join(project_dir, "docs", "metrics")
+    metrics_dir = os.path.join(project_dir, ".vibecmmi", "docs", "metrics")
     os.makedirs(metrics_dir, exist_ok=True)
 
     log_entry = json.dumps({

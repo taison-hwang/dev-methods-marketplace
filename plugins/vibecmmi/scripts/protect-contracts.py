@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
-VibeCMMI PreToolUse Hook: contracts/ directory protection
+VibeCMMI PreToolUse Hook: .vibecmmi/contracts/ directory protection
 ─────────────────────────────────────────────────────────
-Only allows the Architect agent to modify files in contracts/.
-Triggered when Write or Edit tools target contracts/ paths.
+Only allows the Architect agent to modify files in .vibecmmi/contracts/.
+Triggered when Write or Edit tools target .vibecmmi/contracts/ paths.
 """
 import json, sys, os
 
@@ -21,7 +21,7 @@ def main():
         or ""
     )
 
-    if "contracts/" not in file_path and not file_path.startswith("contracts"):
+    if ".vibecmmi/contracts/" not in file_path and not file_path.startswith("contracts"):
         sys.exit(0)
 
     agent_name = os.environ.get("CLAUDE_CODE_AGENT_NAME", "unknown")
@@ -34,7 +34,7 @@ def main():
             "hookEventName": "PreToolUse",
             "permissionDecision": "deny",
             "permissionDecisionReason": (
-                f"🛡️ VibeCMMI: contracts/ can only be modified by the Architect agent.\n"
+                f"🛡️ VibeCMMI: .vibecmmi/contracts/ can only be modified by the Architect agent.\n"
                 f"Current agent: {agent_name}\n"
                 f"Target file: {file_path}\n\n"
                 f"If a contract change is needed, request it through the Planner to the Architect.\n"

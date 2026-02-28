@@ -12,7 +12,7 @@ description: >
 ## Checklist
 
 ### 1. Acceptance Criteria Cross-Check
-1. Read all ACs from `docs/specs/SPEC-{NNN}.md`
+1. Read all ACs from `.vibecmmi/docs/specs/SPEC-{NNN}.md`
 2. Verify corresponding test exists for each Given-When-Then
 3. Write E2E tests for missing coverage
 4. Execute tests to determine AC fulfillment
@@ -30,7 +30,7 @@ Identify code AI added "helpfully" beyond the spec:
 2. Compare Issue purpose against implementation
 3. Confirm all requested items are implemented
 
-## VAL Report — `docs/val-report-SPEC-{NNN}.md`
+## VAL Report — `.vibecmmi/docs/val-report-SPEC-{NNN}.md`
 
 | AC | Description | Test File | Result |
 |----|-------------|-----------|--------|

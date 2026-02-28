@@ -9,7 +9,7 @@
 ### Step 1: Add the marketplace
 ```bash
 # In Claude Code
-/plugin marketplace add taison-hwang/dev-methods-marketplace
+/plugin marketplace add YOUR_GITHUB_USERNAME/dev-methods-marketplace
 ```
 
 ### Step 2: Install the plugin
@@ -87,7 +87,7 @@ dev-methods-marketplace/
 ├── plugins/
 │   └── vibecmmi/                 ← VibeCMMI plugin
 │       ├── .claude-plugin/
-│       │   └── plugin.json       ← Plugin manifest
+│       │   └── plugin.json
 │       ├── agents/               ← 9 agent definitions
 │       ├── skills/               ← 5 skills
 │       ├── commands/             ← 3 slash commands
@@ -96,6 +96,23 @@ dev-methods-marketplace/
 │       ├── templates/            ← Project templates
 │       └── README.md
 └── README.md                     ← This file
+```
+
+### Project Structure After Install (`/vibecmmi-init`)
+
+```
+my-project/
+├── CLAUDE.md                     ← VibeCMMI section auto-added
+├── .vibecmmi/                    ← All methodology files stored here
+│   ├── SCOPE.md
+│   ├── CONVENTIONS.md
+│   ├── contracts/*.ts
+│   └── docs/
+│       ├── architecture.md
+│       ├── specs/, adr/, car/, metrics/
+│       └── ...
+├── src/
+└── tests/
 ```
 
 ---

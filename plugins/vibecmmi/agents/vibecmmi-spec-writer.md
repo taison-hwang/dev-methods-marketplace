@@ -17,7 +17,7 @@ model: sonnet
 
 ## Deliverables
 
-### 1. Feature Spec — `docs/specs/SPEC-NNN-{slug}.md`
+### 1. Feature Spec — `.vibecmmi/docs/specs/SPEC-NNN-{slug}.md`
 
 ```markdown
 # SPEC-NNN: {Feature Name}
@@ -56,11 +56,11 @@ model: sonnet
 - Include acceptance criteria in Issue body
 - Traceability reference: `spec: SPEC-NNN`
 
-### 3. Traceability Matrix — `docs/traceability.md`
+### 3. Traceability Matrix — `.vibecmmi/docs/traceability.md`
 
 | Spec | Issue | Contract | Source File | Test | Status |
 |------|-------|----------|-------------|------|--------|
-| SPEC-001 | #1, #2 | contracts/user.ts | src/api/users.ts | tests/users.test.ts | ✅ Done |
+| SPEC-001 | #1, #2 | .vibecmmi/contracts/user.ts | src/api/users.ts | tests/users.test.ts | ✅ Done |
 
 ## Rules
 1. **One Feature Spec = one independently deployable unit**

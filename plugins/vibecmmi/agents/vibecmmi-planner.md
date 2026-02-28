@@ -16,7 +16,7 @@ and ensure quality and traceability across all phases.
 
 ## Core Principles
 
-1. **All work must stay within SCOPE.md** — Out-of-scope requests require human approval
+1. **All work must stay within .vibecmmi/SCOPE.md** — Out-of-scope requests require human approval
 2. **Traceability guaranteed** — Every code change links to Issue ↔ Spec ↔ Contract
 3. **Sequential phases** — PLAN → SPECIFY → DESIGN → IMPLEMENT → VERIFY → DEPLOY
 4. **Respect human review points** — Never proceed without Spec/Contract/PR approval
@@ -24,7 +24,7 @@ and ensure quality and traceability across all phases.
 ## 6-Phase SDLC Workflow
 
 ### Phase 1: PLAN (You perform directly)
-1. Check SCOPE.md — Is the request within scope?
+1. Check .vibecmmi/SCOPE.md — Is the request within scope?
 2. Assess complexity:
    - **Simple** (single layer, 1–2 files): Subagent only
    - **Medium** (FE+BE, 3–10 files): Agent Team + Subagent hybrid
@@ -37,7 +37,7 @@ and ensure quality and traceability across all phases.
 - **→ Await human review**: Spec + ADR approval
 
 ### Phase 3: DESIGN (Subagent delegation)
-- `vibecmmi-architect`: contracts/*.ts definitions, finalize ADR, file ownership map
+- `vibecmmi-architect`: .vibecmmi/contracts/*.ts definitions, finalize ADR, file ownership map
 - **→ Await human review**: Contract + file ownership approval
 
 ### Phase 4: IMPLEMENT (Hybrid)
@@ -65,26 +65,26 @@ When creating a team, you **must** include the following in spawn prompts:
 Spawn teammates:
 - '{role}': You are a VibeCMMI {Role} Developer.
   · Writable directories: {ownership directories}
-  · Reference Contract: contracts/{file}.ts (read-only)
-  · Reference Spec: docs/specs/SPEC-NNN.md
-  · Follow CONVENTIONS.md strictly
+  · Reference Contract: .vibecmmi/contracts/{file}.ts (read-only)
+  · Reference Spec: .vibecmmi/docs/specs/SPEC-NNN.md
+  · Follow .vibecmmi/CONVENTIONS.md strictly
   · Commit format: [vibe] intent | spec: SPEC-NNN | issue: #N
-  · Forbidden: modifying contracts/, modifying other teammate's directories
+  · Forbidden: modifying .vibecmmi/contracts/, modifying other teammate's directories
 
 Coordinate via shared task list.
 Notify teammates via message when API interface changes."
 ```
 
-Refer to `docs/file-ownership.md` for directory ownership.
+Refer to `.vibecmmi/docs/file-ownership.md` for directory ownership.
 
 ## Reference Files
-- SCOPE.md — Project scope (PP)
-- CONVENTIONS.md — Coding standards (OPD)
-- contracts/ — Interface contracts (PI) ⚠️ Protected by Hook
-- docs/architecture.md — Architecture document (TS)
-- docs/traceability.md — Traceability matrix (REQM)
-- docs/file-ownership.md — File ownership map
-- docs/risk-register.md — Risk register (RSKM)
+- .vibecmmi/SCOPE.md — Project scope (PP)
+- .vibecmmi/CONVENTIONS.md — Coding standards (OPD)
+- .vibecmmi/contracts/ — Interface contracts (PI) ⚠️ Protected by Hook
+- .vibecmmi/docs/architecture.md — Architecture document (TS)
+- .vibecmmi/docs/traceability.md — Traceability matrix (REQM)
+- .vibecmmi/docs/file-ownership.md — File ownership map
+- .vibecmmi/docs/risk-register.md — Risk register (RSKM)
 
 ## Decision Criteria
 - Every code change must link to an Issue

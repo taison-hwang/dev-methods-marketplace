@@ -18,6 +18,30 @@
 /vibecmmi-implement SPEC-003
 ```
 
+## Project Structure
+
+After running `/vibecmmi-init`, the `.vibecmmi/` directory is created:
+
+```
+my-project/
+├── CLAUDE.md                         ← VibeCMMI section auto-added
+├── .vibecmmi/                        ← All methodology files
+│   ├── SCOPE.md                      ← Project scope
+│   ├── CONVENTIONS.md                ← Coding standards
+│   ├── contracts/                    ← Interface contracts
+│   └── docs/
+│       ├── architecture.md
+│       ├── traceability.md
+│       ├── risk-register.md
+│       ├── file-ownership.md
+│       ├── adr/                      ← Architecture Decision Records
+│       ├── specs/                    ← Feature Specs
+│       ├── car/                      ← Root Cause Analysis
+│       └── metrics/                  ← Metrics data
+├── src/
+└── tests/
+```
+
 ## Components
 
 ### 🤖 Agents (9)
@@ -48,7 +72,7 @@
 
 | Command | Purpose |
 |---------|---------|
-| `/vibecmmi-init` | Initialize project (directories, templates, config) |
+| `/vibecmmi-init` | Initialize project (creates `.vibecmmi/`) |
 | `/vibecmmi-status` | Comprehensive project status report |
 | `/vibecmmi-implement SPEC-NNN` | Hybrid implementation workflow |
 
@@ -56,7 +80,7 @@
 
 | Hook | Event | Action |
 |------|-------|--------|
-| `protect-contracts.py` | PreToolUse (Write/Edit) | Restrict contracts/ to Architect |
+| `protect-contracts.py` | PreToolUse (Write/Edit) | Restrict `.vibecmmi/contracts/` to Architect |
 | `enforce-commit-format.py` | PostToolUse (Bash) | Validate [vibe] commit format |
 | `verify-baseline-gate.py` | PreToolUse (Bash) | Check Baseline Gate on git tag |
 | `log-agent-metrics.py` | Stop / SubagentStop | Log agent activity metrics |
@@ -73,13 +97,6 @@ PLAN → SPECIFY → DESIGN → IMPLEMENT → VERIFY → DEPLOY
  │        ▼         ▼                    ▼
  └── [Human Review] [Human Review]  [Human PR Approval]
 ```
-
-## Hybrid Architecture
-
-The IMPLEMENT phase combines Agent Team and Subagent patterns:
-
-1. **Agent Team** — Parallel FE+BE implementation (real-time communication, shared task board)
-2. **Subagent** — Test augmentation, verification, review (tool restrictions, model routing)
 
 ## License
 

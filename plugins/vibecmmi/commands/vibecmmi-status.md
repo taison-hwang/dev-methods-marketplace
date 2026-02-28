@@ -11,8 +11,8 @@ Report comprehensive VibeCMMI project status.
 
 ### 1. Spec Status
 ```bash
-ls docs/specs/SPEC-*.md 2>/dev/null | wc -l
-cat docs/traceability.md
+ls .vibecmmi/docs/specs/SPEC-*.md 2>/dev/null | wc -l
+cat .vibecmmi/docs/traceability.md
 ```
 
 ### 2. Issue Status
@@ -22,7 +22,7 @@ gh issue list --state open --limit 20 2>/dev/null
 
 ### 3. Latest Verification Results
 ```bash
-ls -t docs/ver-report-*.md docs/val-report-*.md 2>/dev/null | head -6
+ls -t .vibecmmi/docs/ver-report-*.md .vibecmmi/docs/val-report-*.md 2>/dev/null | head -6
 ```
 
 ### 4. Code Quality Snapshot
@@ -34,7 +34,7 @@ npm audit --audit-level=high 2>&1 | tail -5
 
 ### 5. ADR / CAR Count
 ```bash
-ls docs/adr/ADR-*.md docs/car/CAR-*.md 2>/dev/null | wc -l
+ls .vibecmmi/docs/adr/ADR-*.md .vibecmmi/docs/car/CAR-*.md 2>/dev/null | wc -l
 ```
 
 ## Output Format

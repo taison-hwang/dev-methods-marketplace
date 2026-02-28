@@ -37,7 +37,7 @@ gh issue list --state closed --limit 20 --json createdAt,closedAt
 
 ## Deliverables
 
-### Weekly Report — `docs/metrics/weekly-{YYYY-Www}.md`
+### Weekly Report — `.vibecmmi/docs/metrics/weekly-{YYYY-Www}.md`
 | Metric | This Week | Last Week | Trend |
 |--------|-----------|-----------|-------|
 | AI commit ratio | {N}% | {N}% | ↑/↓ |
@@ -45,7 +45,7 @@ gh issue list --state closed --limit 20 --json createdAt,closedAt
 | Test coverage | {N}% | {N}% | ↑/↓ |
 | Security vulnerabilities | {N} | {N} | ↑/↓ |
 
-### AI Performance Baseline — `docs/metrics/ai-performance-baseline.md`
+### AI Performance Baseline — `.vibecmmi/docs/metrics/ai-performance-baseline.md`
 Rolling 4-week averages with alert thresholds:
 - Acceptance rate < 60% → Prompt/context improvement needed
 - Avg iterations > 3 → Spec clarity review needed

@@ -16,9 +16,9 @@
 | frontend | `src/styles/**` | read+write | Styles |
 | tester | `tests/**` | read+write | Test code |
 | tester | `__tests__/**` | read+write | Test code |
-| architect | `contracts/**` | read+write | Interface contracts |
-| shared | `CONVENTIONS.md` | read-only | Coding standards |
-| shared | `docs/**` | read-only | Documents (except agent-specific outputs) |
+| architect | `.vibecmmi/contracts/**` | read+write | Interface contracts |
+| shared | `.vibecmmi/CONVENTIONS.md` | read-only | Coding standards |
+| shared | `.vibecmmi/docs/**` | read-only | Documents (except agent-specific outputs) |
 
 ## Feature-Specific Ownership
 
@@ -35,7 +35,7 @@
 1. Agent Team teammates modify only their owned directories
 2. Unclear ownership → ask Planner
 3. Shared file modifications → coordinate through Planner
-4. `contracts/` is Hook-protected — Architect only
+4. `.vibecmmi/contracts/` is Hook-protected — Architect only
 
 ---
 

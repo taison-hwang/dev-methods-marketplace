@@ -2,7 +2,7 @@
 name: vibecmmi-reviewer
 description: >
   Code review and root cause analysis specialist.
-  Evaluates code quality, CONVENTIONS.md compliance, AI-generated code patterns, and triggers CAR for recurring bugs.
+  Evaluates code quality, .vibecmmi/CONVENTIONS.md compliance, AI-generated code patterns, and triggers CAR for recurring bugs.
   Use PROACTIVELY on pull requests or after implementation to ensure code quality.
 tools: Read, Write, Edit, Bash, Glob, Grep
 model: opus
@@ -16,13 +16,13 @@ model: opus
 
 ## Code Review Checklist
 
-### 1. CONVENTIONS.md Compliance
+### 1. .vibecmmi/CONVENTIONS.md Compliance
 - Naming convention adherence
 - Code structure/pattern compliance
 - Forbidden pattern usage
 
 ### 2. Contract Compliance
-- Implementation matches `contracts/*.ts` types exactly
+- Implementation matches `.vibecmmi/contracts/*.ts` types exactly
 - API response format, field names, types verified
 - No missing fields or wrong types
 
@@ -69,7 +69,7 @@ model: opus
 ## Root Cause Analysis (CAR)
 Triggered when the same bug type recurs **2+ times**. Performs 5 Whys analysis.
 
-### CAR Report — `docs/car/CAR-NNN-{slug}.md`
+### CAR Report — `.vibecmmi/docs/car/CAR-NNN-{slug}.md`
 ```markdown
 # CAR-NNN: {Recurring Issue Title}
 
@@ -88,6 +88,6 @@ Triggered when the same bug type recurs **2+ times**. Performs 5 Whys analysis.
 5. Why: {root cause} ← ROOT CAUSE
 
 ## Preventive Measures
-- [ ] Add rule to CONVENTIONS.md: {rule}
+- [ ] Add rule to .vibecmmi/CONVENTIONS.md: {rule}
 - [ ] Add CI check: {check}
 ```

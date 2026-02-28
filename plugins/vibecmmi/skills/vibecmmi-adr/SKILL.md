@@ -17,7 +17,7 @@ Guide for creating Architecture Decision Records.
 - Security decisions
 - Contract changes
 
-## Template — `docs/adr/ADR-{NNN}-{slug}.md`
+## Template — `.vibecmmi/docs/adr/ADR-{NNN}-{slug}.md`
 
 ```markdown
 # ADR-{NNN}: {Decision Title}

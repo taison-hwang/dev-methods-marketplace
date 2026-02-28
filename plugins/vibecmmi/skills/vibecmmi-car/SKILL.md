@@ -35,14 +35,14 @@ git log --all --grep="{keyword}" --oneline
 
 | Root Cause Type | Preventive Action |
 |-----------------|-------------------|
-| Missing rule | Add rule to CONVENTIONS.md |
+| Missing rule | Add rule to .vibecmmi/CONVENTIONS.md |
 | Missing check | Add automated check to CI/CD |
 | Insufficient context | Enhance CLAUDE.md or Spec |
-| Unclear contract | Refine contracts/ types |
+| Unclear contract | Refine .vibecmmi/contracts/ types |
 | Missing test | Add test cases |
 | AI prompt issue | Enhance agent definitions |
 
-## CAR Report — `docs/car/CAR-{NNN}-{slug}.md`
+## CAR Report — `.vibecmmi/docs/car/CAR-{NNN}-{slug}.md`
 ```markdown
 # CAR-{NNN}: {Title}
 

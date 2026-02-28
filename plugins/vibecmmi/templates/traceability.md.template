@@ -6,7 +6,7 @@
 
 | Spec | Issue | Contract | Source File | Test | VER | VAL | Status |
 |------|-------|----------|-------------|------|-----|-----|--------|
-| SPEC-001 | #1, #2 | contracts/user.ts | src/api/users.ts | tests/users.test.ts | ✅ | ✅ | Done |
+| SPEC-001 | #1, #2 | .vibecmmi/contracts/user.ts | src/api/users.ts | tests/users.test.ts | ✅ | ✅ | Done |
 | | | | | | | | |
 
 ## Status Definitions

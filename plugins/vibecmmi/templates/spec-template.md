@@ -43,7 +43,7 @@ For Agent Team parallel implementation:
 ## Dependencies
 - Preceding Spec: {{If any, otherwise "None"}}
 - Related ADR: {{If any}}
-- Related Contract: contracts/{{filename}}
+- Related Contract: .vibecmmi/contracts/{{filename}}
 
 ## Related Issues
 - #{{issue_number}}: {{Issue title}}

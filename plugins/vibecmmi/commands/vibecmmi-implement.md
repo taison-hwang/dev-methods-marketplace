@@ -13,10 +13,10 @@ Run the hybrid IMPLEMENT workflow for a given SPEC number.
 ```
 
 ## Prerequisites Check
-1. `docs/specs/SPEC-{NNN}.md` exists
-2. Related `contracts/*.ts` exists
-3. `docs/file-ownership.md` has ownership definitions
-4. `CONVENTIONS.md` exists
+1. `.vibecmmi/docs/specs/SPEC-{NNN}.md` exists
+2. Related `.vibecmmi/contracts/*.ts` exists
+3. `.vibecmmi/docs/file-ownership.md` has ownership definitions
+4. `.vibecmmi/CONVENTIONS.md` exists
 
 If any are missing, prompt to run SPECIFY/DESIGN phases first.
 
@@ -30,7 +30,7 @@ Analyze spec's file ownership hints:
 
 ### Step 2A: Agent Team (if FE+BE)
 Auto-create Agent Team with:
-- Ownership from `docs/file-ownership.md`
+- Ownership from `.vibecmmi/docs/file-ownership.md`
 - Acceptance criteria from spec
 - Rules in spawn prompt
 

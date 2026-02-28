@@ -8,20 +8,20 @@ import json, sys, os, glob
 
 def check_reports(project_dir):
     issues = []
-    ver_reports = sorted(glob.glob(os.path.join(project_dir, "docs/ver-report-*.md")))
+    ver_reports = sorted(glob.glob(os.path.join(project_dir, ".vibecmmi/docs/ver-report-*.md")))
     if not ver_reports:
         issues.append("VER Report does not exist")
     elif "❌" in open(ver_reports[-1]).read():
         issues.append(f"VER Report has failures: {os.path.basename(ver_reports[-1])}")
 
-    val_reports = sorted(glob.glob(os.path.join(project_dir, "docs/val-report-*.md")))
+    val_reports = sorted(glob.glob(os.path.join(project_dir, ".vibecmmi/docs/val-report-*.md")))
     if not val_reports:
         issues.append("VAL Report does not exist")
     elif "❌" in open(val_reports[-1]).read():
         issues.append(f"VAL Report has unmet criteria: {os.path.basename(val_reports[-1])}")
 
-    if not os.path.exists(os.path.join(project_dir, "docs/risk-register.md")):
-        issues.append("Risk register (docs/risk-register.md) does not exist")
+    if not os.path.exists(os.path.join(project_dir, ".vibecmmi/docs/risk-register.md")):
+        issues.append("Risk register (.vibecmmi/docs/risk-register.md) does not exist")
     return issues
 
 def main():

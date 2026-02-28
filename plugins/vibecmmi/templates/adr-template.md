@@ -50,7 +50,7 @@ Proposed
 ## Related Documents
 - Spec: SPEC-{{NNN}}
 - Issue: #{{N}}
-- Contract: contracts/{{filename}}
+- Contract: .vibecmmi/contracts/{{filename}}
 
 ---
 

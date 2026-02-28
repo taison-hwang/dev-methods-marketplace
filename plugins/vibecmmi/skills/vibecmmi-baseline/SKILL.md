@@ -12,8 +12,8 @@ Pre-deployment quality gate procedure.
 ## Procedure
 
 ### Step 1: Collect Reports
-- `docs/ver-report-SPEC-{NNN}.md` — VER (technical verification) result
-- `docs/val-report-SPEC-{NNN}.md` — VAL (intent validation) result
+- `.vibecmmi/docs/ver-report-SPEC-{NNN}.md` — VER (technical verification) result
+- `.vibecmmi/docs/val-report-SPEC-{NNN}.md` — VAL (intent validation) result
 - Latest Security Scan result
 
 ### Step 2: Verify Checklist
@@ -23,7 +23,7 @@ Pre-deployment quality gate procedure.
 | 1 | VER passed | All items ✅ in VER Report | ✅ |
 | 2 | VAL passed | All acceptance criteria ✅ in VAL Report | ✅ |
 | 3 | Security passed | Zero Critical/High vulnerabilities | ✅ |
-| 4 | Risk register | `docs/risk-register.md` updated | ✅ |
+| 4 | Risk register | `.vibecmmi/docs/risk-register.md` updated | ✅ |
 | 5 | Traceability | All changes linked to Issues (git log) | ✅ |
 | 6 | ADR | New technical decisions recorded (if any) | Conditional |
 

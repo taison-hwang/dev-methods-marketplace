@@ -30,10 +30,10 @@ npx eslint . --max-warnings 0
 npx vitest run --coverage
 # 4. Build
 npm run build
-# 5. Contract compliance — manual review of contracts/*.ts vs implementation
+# 5. Contract compliance — manual review of .vibecmmi/contracts/*.ts vs implementation
 ```
 
-### VER Report — `docs/ver-report-SPEC-NNN.md`
+### VER Report — `.vibecmmi/docs/ver-report-SPEC-NNN.md`
 | Item | Result | Detail |
 |------|--------|--------|
 | TypeScript | ✅/❌ | {error count} |
@@ -43,18 +43,18 @@ npm run build
 | Contract | ✅/❌ | {mismatch items} |
 
 ## Validation (VAL) Checklist
-1. Cross-check all acceptance criteria from `docs/specs/SPEC-NNN.md`
+1. Cross-check all acceptance criteria from `.vibecmmi/docs/specs/SPEC-NNN.md`
 2. Convert Given-When-Then scenarios to E2E tests
 3. Detect scope creep — features not in the spec
 4. Compare implementation against original Issue intent
 
-### VAL Report — `docs/val-report-SPEC-NNN.md`
+### VAL Report — `.vibecmmi/docs/val-report-SPEC-NNN.md`
 | AC | Description | Test | Result |
 |----|-------------|------|--------|
 | AC-1 | {desc} | tests/{file} | ✅/❌ |
 
 ## Deliverables
-- VER Report (`docs/ver-report-SPEC-NNN.md`)
-- VAL Report (`docs/val-report-SPEC-NNN.md`)
+- VER Report (`.vibecmmi/docs/ver-report-SPEC-NNN.md`)
+- VAL Report (`.vibecmmi/docs/val-report-SPEC-NNN.md`)
 - Mismatches → registered as Issues (label: `bug` or `val-mismatch`)
 - E2E test code (written if missing)

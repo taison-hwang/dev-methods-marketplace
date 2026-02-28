@@ -8,31 +8,32 @@
 ## VibeCMMI Methodology (v1.1)
 
 This project follows the VibeCMMI methodology.
+All methodology files are stored under the `.vibecmmi/` directory.
 
 ### Core Rules
 1. Every code change must be linked to a GitHub Issue
-2. `contracts/` files can only be modified by the Architect agent (Hook-enforced)
+2. `.vibecmmi/contracts/` files can only be modified by the Architect agent (Hook-enforced)
 3. Commit format: `[vibe] intent summary | spec: SPEC-NNN | issue: #N`
 4. Baseline Gate checklist must pass before every deployment
 5. VER (technical verification) and VAL (intent validation) run as separate Subagents
 
 ### File Ownership Rules (for Agent Team parallel implementation)
 Teammates may only modify their owned directories.
-See `docs/file-ownership.md` for detailed ownership.
+See `.vibecmmi/docs/file-ownership.md` for detailed ownership.
 
 Default ownership:
 - backend: `src/api/**`, `src/services/**`, `src/db/**`
 - frontend: `src/components/**`, `src/pages/**`, `src/hooks/**`, `src/styles/**`
 - tester: `tests/**`, `__tests__/**`
-- shared (read-only): `contracts/**`, `CONVENTIONS.md`, `docs/**`
+- shared (read-only): `.vibecmmi/contracts/**`, `.vibecmmi/CONVENTIONS.md`, `.vibecmmi/docs/**`
 
 ### Reference Documents
-- `SCOPE.md` — Project scope
-- `CONVENTIONS.md` — Coding standards
-- `docs/architecture.md` — System architecture
-- `docs/file-ownership.md` — File ownership map
-- `docs/traceability.md` — Traceability matrix
-- `contracts/` — Interface contracts (⚠️ Architect only)
+- `.vibecmmi/SCOPE.md` — Project scope
+- `.vibecmmi/CONVENTIONS.md` — Coding standards
+- `.vibecmmi/docs/architecture.md` — System architecture
+- `.vibecmmi/docs/file-ownership.md` — File ownership map
+- `.vibecmmi/docs/traceability.md` — Traceability matrix
+- `.vibecmmi/contracts/` — Interface contracts (⚠️ Architect only)
 
 ### VibeCMMI Agents
 - `vibecmmi-planner` — Full SDLC orchestration

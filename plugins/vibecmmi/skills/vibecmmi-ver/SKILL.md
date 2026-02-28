@@ -36,12 +36,12 @@ npm run build 2>&1
 Pass: Exit code 0
 
 ### 5. Contract Compliance
-Compare `contracts/*.ts` types against implementation:
+Compare `.vibecmmi/contracts/*.ts` types against implementation:
 - API request/response types match
 - DB schema compatible with contract types
 - No missing fields or wrong types
 
-## VER Report — `docs/ver-report-SPEC-{NNN}.md`
+## VER Report — `.vibecmmi/docs/ver-report-SPEC-{NNN}.md`
 
 | Item | Result | Detail |
 |------|--------|--------|

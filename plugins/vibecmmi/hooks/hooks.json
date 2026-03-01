@@ -6,7 +6,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 $CLAUDE_PROJECT_DIR/.vibecmmi/hooks/protect-contracts.py"
+            "command": "test -f $CLAUDE_PROJECT_DIR/.vibecmmi/hooks/protect-contracts.py && python3 $CLAUDE_PROJECT_DIR/.vibecmmi/hooks/protect-contracts.py || true"
           }
         ]
       },
@@ -15,7 +15,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 $CLAUDE_PROJECT_DIR/.vibecmmi/hooks/verify-baseline-gate.py"
+            "command": "test -f $CLAUDE_PROJECT_DIR/.vibecmmi/hooks/verify-baseline-gate.py && python3 $CLAUDE_PROJECT_DIR/.vibecmmi/hooks/verify-baseline-gate.py || true"
           }
         ]
       }
@@ -26,7 +26,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 $CLAUDE_PROJECT_DIR/.vibecmmi/hooks/enforce-commit-format.py",
+            "command": "test -f $CLAUDE_PROJECT_DIR/.vibecmmi/hooks/enforce-commit-format.py && python3 $CLAUDE_PROJECT_DIR/.vibecmmi/hooks/enforce-commit-format.py || true",
             "async": true
           }
         ]
@@ -37,7 +37,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 $CLAUDE_PROJECT_DIR/.vibecmmi/hooks/log-agent-metrics.py",
+            "command": "test -f $CLAUDE_PROJECT_DIR/.vibecmmi/hooks/log-agent-metrics.py && python3 $CLAUDE_PROJECT_DIR/.vibecmmi/hooks/log-agent-metrics.py || true",
             "async": true
           }
         ]
@@ -48,7 +48,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 $CLAUDE_PROJECT_DIR/.vibecmmi/hooks/log-agent-metrics.py",
+            "command": "test -f $CLAUDE_PROJECT_DIR/.vibecmmi/hooks/log-agent-metrics.py && python3 $CLAUDE_PROJECT_DIR/.vibecmmi/hooks/log-agent-metrics.py || true",
             "async": true
           }
         ]

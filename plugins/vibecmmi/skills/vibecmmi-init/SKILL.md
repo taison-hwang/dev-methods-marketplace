@@ -148,14 +148,15 @@ Include these with **actual values** (not placeholders):
 - File ownership rules matching the chosen stack
 - Reference document paths
 - Available skills workflow:
-  1. `vibecmmi-init` → Project setup
-  2. `vibecmmi-spec` → Requirements → Spec → WBS → Issues
-  3. `vibecmmi-adr` → Technical decision records
-  4. `vibecmmi-ver` → Technical verification
-  5. `vibecmmi-val` → Requirements validation
-  6. `vibecmmi-trace` → Traceability audit
-  7. `vibecmmi-baseline` → Deployment readiness gate
-  8. `vibecmmi-car` → Root cause analysis
+  - `vibecmmi-run` → **전체 워크플로우 자동 실행** (init → spec → design → implement → verify → release)
+  - `vibecmmi-init` → Project setup
+  - `vibecmmi-spec` → Requirements → Spec → WBS → Issues
+  - `vibecmmi-adr` → Technical decision records
+  - `vibecmmi-ver` → Technical verification
+  - `vibecmmi-val` → Requirements validation
+  - `vibecmmi-trace` → Traceability audit
+  - `vibecmmi-baseline` → Deployment readiness gate
+  - `vibecmmi-car` → Root cause analysis
 - Available agents and commands
 
 ## Step 7: Post-Write Verification

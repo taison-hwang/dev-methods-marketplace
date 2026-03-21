@@ -2,7 +2,7 @@
 
 > VibeCMMI UI Concept (UI 개념 설계)
 > 생성 스킬: vibecmmi-spec (1e단계)
-> 생성 파일: `.vibecmmi/docs/specs/SPEC-{NNN}/ui-concept.md`
+> 생성 파일: `.vibecmmi/docs/ui-concept/SPEC-{NNN}.md`
 
 ---
 

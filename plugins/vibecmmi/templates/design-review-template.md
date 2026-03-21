@@ -2,7 +2,7 @@
 
 > VibeCMMI Design Review (설계 리뷰)
 > 생성 스킬: vibecmmi-design (4단계)
-> 생성 파일: `.vibecmmi/docs/specs/SPEC-{NNN}/design-review.md`
+> 생성 파일: `.vibecmmi/docs/design-review/SPEC-{NNN}.md`
 
 > 리뷰 일자: {{날짜}}
 > 대상 설계서: SPEC-{{번호}}/design.md

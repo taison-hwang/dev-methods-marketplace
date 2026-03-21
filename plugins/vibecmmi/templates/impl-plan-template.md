@@ -2,7 +2,7 @@
 
 > VibeCMMI Implementation Plan (구현 계획)
 > 생성 스킬: vibecmmi-design (5단계)
-> 생성 파일: `.vibecmmi/docs/specs/SPEC-{NNN}/impl-plan.md`
+> 생성 파일: `.vibecmmi/docs/impl-plan/SPEC-{NNN}.md`
 
 > 생성일: {{날짜}}
 

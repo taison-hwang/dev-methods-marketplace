@@ -2,7 +2,7 @@
 
 > VibeCMMI Detail Design (상세 설계)
 > 생성 스킬: vibecmmi-design (2단계)
-> 생성 파일: `.vibecmmi/docs/specs/SPEC-{NNN}/design.md`
+> 생성 파일: `.vibecmmi/docs/design/SPEC-{NNN}.md`
 
 > 생성일: {{날짜}} | 갱신일: {{날짜}}
 > 관련 Spec: SPEC-{{번호}} | ADR: {{관련 ADR}}

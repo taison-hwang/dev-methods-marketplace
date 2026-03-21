@@ -50,7 +50,7 @@ VibeCMMI 경량 CMMI 방법론으로 새 프로젝트를 셋업합니다.
 ```bash
 mkdir -p .vibecmmi/contracts
 mkdir -p .vibecmmi/hooks
-mkdir -p .vibecmmi/docs/{adr,specs,car,metrics,traceability}
+mkdir -p .vibecmmi/docs/{adr,specs,car,metrics,traceability,urd,ui-concept,design,design-review,impl-plan,test-plan}
 ```
 
 ## 4단계: 훅 스크립트 설치
@@ -124,6 +124,13 @@ ls .vibecmmi/hooks/
 **`.vibecmmi/docs/car/index.md`** — CAR 목록 인덱스 (빈 상태)
 
 **`.vibecmmi/docs/metrics/index.md`** — 메트릭 인덱스 (빈 상태)
+
+**`.vibecmmi/docs/urd/index.md`** — URD 인덱스 (빈 상태)
+**`.vibecmmi/docs/ui-concept/index.md`** — UI 개념 설계 인덱스 (빈 상태)
+**`.vibecmmi/docs/design/index.md`** — 상세 설계 인덱스 (빈 상태)
+**`.vibecmmi/docs/design-review/index.md`** — 설계 리뷰 인덱스 (빈 상태)
+**`.vibecmmi/docs/impl-plan/index.md`** — 구현 계획 인덱스 (빈 상태)
+**`.vibecmmi/docs/test-plan/index.md`** — 테스트 계획 인덱스 (빈 상태)
 
 ### 컬렉션 index.md 생성 예시
 

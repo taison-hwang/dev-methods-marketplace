@@ -2,7 +2,7 @@
 
 > VibeCMMI URD (사용자 요구사항 정의서)
 > 생성 스킬: vibecmmi-spec
-> 생성 파일: `.vibecmmi/docs/specs/SPEC-{NNN}/spec.md`
+> 생성 파일: `.vibecmmi/docs/urd/SPEC-{NNN}.md`
 
 ---
 

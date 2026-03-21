@@ -415,7 +415,7 @@ Story 완료 확인(Step F) 통과 후, Planner가 metrics 에이전트를 백�
 1. **전체 빌드 확인**: 프로젝트 전체 빌드 실행 (Bash)
 2. **전체 통합 E2E 테스트**: 크로스 Story 시나리오 + 전체 사용자 여정 (Bash로 실행)
 3. **최종 VER/VAL 통합 보고서 생성**
-4. **최종 QA 보고서 생성**: `.vibecmmi/docs/qa-report-SPEC-{NNN}.md`
+4. **최종 QA 보고서 생성**: `.vibecmmi/docs/qa-report/SPEC-{NNN}.md`
 5. **전체 추적성 최종 검증**: 모든 AC 체인 완전성, 커버리지 % 산출
 
 **Step H 완료 조건**:

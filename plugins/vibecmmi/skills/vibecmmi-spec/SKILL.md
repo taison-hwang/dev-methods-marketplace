@@ -161,22 +161,22 @@ mkdir -p .vibecmmi/docs/specs/SPEC-{NNN}
 
 | 섹션 | 파일 | 요약 | 템플릿 |
 |------|------|------|--------|
-| URD (요구사항) | spec.md | 배경, AC, 기술/비기능 요건, 제약 | urd-template.md |
-| UI 개념 설계 | ui-concept.md | 화면 구조, 컴포넌트, 사용자 흐름 (FE 시) | ui-concept-template.md |
+| URD (요구사항) | ../../urd/SPEC-{NNN}.md | 배경, AC, 기술/비기능 요건, 제약 | urd-template.md |
+| UI 개념 설계 | ../../ui-concept/SPEC-{NNN}.md | 화면 구조, 컴포넌트, 사용자 흐름 (FE 시) | ui-concept-template.md |
 | 업무 분해 | tasks.md | 계층적 WBS, 의존관계, 구현 순서 | — |
-| 상세 설계 | design.md | 4+1 View, 컴포넌트, API, 에러 처리 | detail-design-template.md |
-| 설계 리뷰 | design-review.md | 리뷰 질문/답변, 이해도 평가, 판정 | design-review-template.md |
-| 구현 계획 | impl-plan.md | 우선순위, 전략, 공수, 리스크, 품질 | impl-plan-template.md |
-| 테스트 계획 | test-plan.md | L1/L2/L3 테스트 계획, AC 매핑 | — |
-| QA 보고서 | ../qa-report-SPEC-{NNN}.md | E2E 결과, 시나리오, 판정 | qa-report-template.md |
+| 상세 설계 | ../../design/SPEC-{NNN}.md | 4+1 View, 컴포넌트, API, 에러 처리 | detail-design-template.md |
+| 설계 리뷰 | ../../design-review/SPEC-{NNN}.md | 리뷰 질문/답변, 이해도 평가, 판정 | design-review-template.md |
+| 구현 계획 | ../../impl-plan/SPEC-{NNN}.md | 우선순위, 전략, 공수, 리스크, 품질 | impl-plan-template.md |
+| 테스트 계획 | ../../test-plan/SPEC-{NNN}.md | L1/L2/L3 테스트 계획, AC 매핑 | — |
+| QA 보고서 | ../../qa-report/SPEC-{NNN}.md | E2E 결과, 시나리오, 판정 | qa-report-template.md |
 ```
 
-### 3b. URD (Spec 본문) — `SPEC-{NNN}/spec.md`
+### 3b. URD — `.vibecmmi/docs/urd/SPEC-{NNN}.md`
 
 `../../templates/urd-template.md` 템플릿을 사용하여 작성한다.
 배경/과제/이해관계자/AC/기술요건/비기능요건/제약/의존성을 포함한다.
 
-### 3c. UI 개념 설계서 — `SPEC-{NNN}/ui-concept.md` (FE 포함 시)
+### 3c. UI 개념 설계서 — `.vibecmmi/docs/ui-concept/SPEC-{NNN}.md` (FE 포함 시)
 
 `../../templates/ui-concept-template.md` 템플릿을 사용하여 작성한다.
 UI 요구사항 매트릭스/화면 계층/레이아웃/컴포넌트/사용자 흐름/프로토타입 기준을 포함한다.

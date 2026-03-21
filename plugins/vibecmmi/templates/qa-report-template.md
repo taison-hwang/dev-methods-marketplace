@@ -2,7 +2,7 @@
 
 > VibeCMMI QA Report (품질 보증 보고서)
 > 생성 스킬: vibecmmi-qa (Stage 4)
-> 생성 파일: `.vibecmmi/docs/qa-report-SPEC-{NNN}.md`
+> 생성 파일: `.vibecmmi/docs/qa-report/SPEC-{NNN}.md`
 
 > 일자: {{날짜}}
 > 인프라 상태: {{docker compose ps 결과 요약}}

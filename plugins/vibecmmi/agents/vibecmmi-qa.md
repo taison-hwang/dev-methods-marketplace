@@ -227,7 +227,8 @@ kill %1 2>/dev/null || true
 
 ## QA 보고서
 
-`.vibecmmi/docs/qa-report-SPEC-{NNN}.md` 생성:
+`../../templates/qa-report-template.md` 템플릿을 사용하여
+`.vibecmmi/docs/qa-report-SPEC-{NNN}.md`를 생성한다:
 
 ```markdown
 # QA 보고서 — SPEC-{NNN}

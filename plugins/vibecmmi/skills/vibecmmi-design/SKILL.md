@@ -57,7 +57,8 @@ Spec의 요구사항을 **구현 가능 수준의 상세 설계서**로 변환�
 
 ## 2단계: 상세 설계서 작성
 
-모든 불명확 사항이 해소된 후, `.vibecmmi/docs/specs/SPEC-{NNN}/design.md`를 작성한다.
+모든 불명확 사항이 해소된 후, `../../templates/detail-design-template.md` 템플릿을 사용하여
+`.vibecmmi/docs/specs/SPEC-{NNN}/design.md`를 작성한다.
 
 ### 상세 설계서 구성 (11개 섹션)
 
@@ -139,6 +140,9 @@ Spec의 요구사항을 **구현 가능 수준의 상세 설계서**로 변환�
 
 ## 4단계: 설계 리뷰 (구현 진입 게이트)
 
+`../../templates/design-review-template.md` 템플릿을 사용하여
+`.vibecmmi/docs/specs/SPEC-{NNN}/design-review.md`를 생성한다.
+
 **설계 리뷰를 통과해야만 Stage 2 (Implement)로 진입할 수 있다.**
 
 ### 4a. 핵심 포인트 식별
@@ -194,6 +198,9 @@ NG 카테고리 설계 보완 -> design.md 반영 -> 보완 부분 재리뷰 -> 
 ---
 
 ## 5단계: 구현 계획 수립
+
+`../../templates/impl-plan-template.md` 템플릿을 사용하여
+`.vibecmmi/docs/specs/SPEC-{NNN}/impl-plan.md`를 생성한다.
 
 설계 리뷰 통과 후, `.vibecmmi/docs/specs/SPEC-{NNN}/impl-plan.md`를 생성한다.
 

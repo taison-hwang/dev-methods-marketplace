@@ -1,6 +1,7 @@
 # SPEC-{{번호}}: {{기능명}}
 
 > VibeCMMI RD (Spec 기반 요구사항 정의)
+> 참고: 이 파일은 `urd-template.md`의 호환 버전입니다. 신규 작성 시 `urd-template.md`를 사용하세요.
 
 ## 프로젝트 배경 및 과제 인식
 

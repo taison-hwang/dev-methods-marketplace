@@ -159,17 +159,28 @@ mkdir -p .vibecmmi/docs/specs/SPEC-{NNN}
 > 상태: Pending | AC: {N}개 | 업무: {N}개
 > 생성일: {날짜} | 갱신일: {날짜}
 
-| 섹션 | 파일 | 요약 |
-|------|------|------|
-| 배경 및 과제 | spec.md S배경 | 프로젝트 배경, 현재 상황, 과제 인식 |
-| 명세서 | spec.md | 요구사항, AC, 기술 요건 |
-| 업무 분해 | tasks.md | 계층적 WBS, 의존관계, 구현 순서 |
+| 섹션 | 파일 | 요약 | 템플릿 |
+|------|------|------|--------|
+| URD (요구사항) | spec.md | 배경, AC, 기술/비기능 요건, 제약 | urd-template.md |
+| UI 개념 설계 | ui-concept.md | 화면 구조, 컴포넌트, 사용자 흐름 (FE 시) | ui-concept-template.md |
+| 업무 분해 | tasks.md | 계층적 WBS, 의존관계, 구현 순서 | — |
+| 상세 설계 | design.md | 4+1 View, 컴포넌트, API, 에러 처리 | detail-design-template.md |
+| 설계 리뷰 | design-review.md | 리뷰 질문/답변, 이해도 평가, 판정 | design-review-template.md |
+| 구현 계획 | impl-plan.md | 우선순위, 전략, 공수, 리스크, 품질 | impl-plan-template.md |
+| 테스트 계획 | test-plan.md | L1/L2/L3 테스트 계획, AC 매핑 | — |
+| QA 보고서 | ../qa-report-SPEC-{NNN}.md | E2E 결과, 시나리오, 판정 | qa-report-template.md |
 ```
 
-### 3b. Spec 본문 — `SPEC-{NNN}/spec.md`
+### 3b. URD (Spec 본문) — `SPEC-{NNN}/spec.md`
 
-`../../templates/spec-template.md` 참조.
-템플릿에 따라 배경/과제/이해관계자/AC/기술요건/비기능요건/UI요건/제약/의존성을 작성한다.
+`../../templates/urd-template.md` 템플릿을 사용하여 작성한다.
+배경/과제/이해관계자/AC/기술요건/비기능요건/제약/의존성을 포함한다.
+
+### 3c. UI 개념 설계서 — `SPEC-{NNN}/ui-concept.md` (FE 포함 시)
+
+`../../templates/ui-concept-template.md` 템플릿을 사용하여 작성한다.
+UI 요구사항 매트릭스/화면 계층/레이아웃/컴포넌트/사용자 흐름/프로토타입 기준을 포함한다.
+**FE가 없는 프로젝트(CLI, API only 등)는 이 문서를 생략한다.**
 
 모든 Spec은 **최소 하나의 AC**에 Given-When-Then이 포함되어야 한다.
 AC는 AI 에이전트가 모호함 없이 구현하고 테스트할 수 있을 만큼 명확하게 작성한다.

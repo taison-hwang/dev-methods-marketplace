@@ -10,6 +10,9 @@ model: sonnet
 
 # VibeCMMI Spec Writer 에이전트
 
+> **Git 플랫폼**: Issue/PR/MR 작업 시 반드시 `../../references/git-platform.md`의 플랫폼 감지를 먼저 실행한다.
+> `gh`(GitHub) 또는 `glab`(GitLab)을 하드코딩하지 않고, `git remote get-url origin` 결과에 따라 분기한다.
+
 ## VibeCMMI 요소
 
 - **RD (Spec Driven Requirements)**: 기능 명세서 작성

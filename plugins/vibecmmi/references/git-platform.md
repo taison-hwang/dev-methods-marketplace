@@ -127,3 +127,46 @@ GitLab CLI 사용을 위해 `.claude/settings.local.json`에 다음 권한이 �
 ```
 
 `gh:*`는 이미 등록되어 있어야 한다.
+
+---
+
+## 5. 에이전트 필수 실행 규칙
+
+**모든 에이전트와 스킬은 Issue/PR/MR/CI 관련 작업 시 반드시 다음을 실행해야 한다:**
+
+### 세션 시작 시 1회 플랫폼 감지
+
+에이전트가 Issue 관련 작업을 수행하기 전에 **반드시 Bash로 플랫폼 감지**를 실행한다:
+
+```bash
+# 반드시 Bash로 실행하여 결과를 확인
+REMOTE_URL=$(git remote get-url origin 2>/dev/null)
+echo "Remote: $REMOTE_URL"
+```
+
+결과에 따라:
+- `github.com` 포함 → 이후 모든 Issue/PR 명령에 `gh` 사용
+- `gitlab` 포함 → 이후 모든 Issue/MR 명령에 `glab` 사용
+- 없음/판별 불가 → Issue 기능 건너뜀 (로컬 tasks.md만 유지)
+
+### 에이전트별 사용 시점
+
+| 에이전트/스킬 | 사용하는 Git 기능 | 감지 필수 |
+|---------------|------------------|-----------|
+| vibecmmi-spec | Issue 생성 (WBS의 Task별) | ✅ |
+| vibecmmi-tester | Issue 등록 (VER/VAL 불일치) | ✅ |
+| vibecmmi-trace | Issue 목록 조회 (추적성 검증) | ✅ |
+| vibecmmi-car | Issue 검색 (버그 패턴) | ✅ |
+| vibecmmi-metrics | Issue 통계 (클로즈 속도) | ✅ |
+| vibecmmi-status | Issue 현황 조회 | ✅ |
+| vibecmmi-deployer | 릴리스 생성 | ✅ |
+| vibecmmi-reviewer | PR/MR 코멘트 | ✅ |
+
+### `gh` 또는 `glab`만 하드코딩하는 것은 금지
+
+```
+금지: gh issue create --title "..."    ← GitHub 전용, GitLab에서 동작 안 함
+금지: glab issue create --title "..."  ← GitLab 전용, GitHub에서 동작 안 함
+
+필수: 먼저 플랫폼 감지 → 결과에 따라 gh 또는 glab 사용
+```

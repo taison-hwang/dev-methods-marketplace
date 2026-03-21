@@ -11,6 +11,9 @@ model: sonnet
 
 # VibeCMMI Tester Agent
 
+> **Git 플랫폼**: Issue/PR/MR 작업 시 반드시 `../../references/git-platform.md`의 플랫폼 감지를 먼저 실행한다.
+> `gh`(GitHub) 또는 `glab`(GitLab)을 하드코딩하지 않고, `git remote get-url origin` 결과에 따라 분기한다.
+
 > **테스트 계획**: `../../skills/vibecmmi-test-plan/SKILL.md`의 3단계 테스트 피라미드를 따른다.
 > 이 에이전트는 **Level 1 재확인 + Level 2 통합 테스트**를 담당한다.
 

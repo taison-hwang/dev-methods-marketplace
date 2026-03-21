@@ -7,6 +7,9 @@ description: VibeCMMI 프로젝트의 종합 현황을 보고합니다. Spec 진
 
 VibeCMMI 프로젝트의 종합 현황을 보고합니다.
 
+> **Git 플랫폼**: Issue/PR/MR 작업 시 반드시 `../../references/git-platform.md`의 플랫폼 감지를 먼저 실행한다.
+> `gh`(GitHub) 또는 `glab`(GitLab)을 하드코딩하지 않고, `git remote get-url origin` 결과에 따라 분기한다.
+
 ## 수집 데이터
 
 ### 1. Spec 현황

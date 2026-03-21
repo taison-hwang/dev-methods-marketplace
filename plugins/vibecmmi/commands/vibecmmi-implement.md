@@ -37,109 +37,139 @@ description: 특정 SPEC에 대한 5단계 Story Pipeline을 실행합니다. �
 의존 Story → 선행 Story의 Stage 2 완료 후 투입
 ```
 
-### 2단계: Story Pipeline 실행 (병렬 최적화)
+### 2단계: Story 루프 실행
 
-각 Story에 대해 5-Stage를 실행하되, 각 Stage 내부에서 에이전트를 병렬 배치한다.
-의존관계 없는 Story들은 동시에 다른 Stage에 있을 수 있다.
-
-#### Stage 1: Design — architect 병렬
-
-> 상세 설계 가이드: `vibecmmi-design` 스킬 참조
+**각 Story에 대해 Step A~F를 순서대로 실행한다. 어떤 Step도 건너뛰지 않는다.**
 
 ```
-architect[design]    ──→ architect[contract]  (설계 → Contract 도출)
-architect[adr]       ──┐ 병렬 실행 (필요 시)
+for each Story:
+  Step A: Stage 1 — Design (설계)
+  Step B: 설계 리뷰 + 구현 계획 + QA Gate
+  Step C: Stage 2 — Implement + Test (TDD)
+  Step D: Stage 3 — Verify (VER/VAL/보안/리뷰)
+  Step E: Stage 4+5 — QA (E2E) + Trace (추적성)  ← 건너뛰기 금지
+  Step F: Story 완료 확인 (체크리스트)
+end for
+
+Step G: 전체 통합 최종 검증 (모든 Story 완료 후)
+```
+
+#### Step A: Stage 1 — Design
+
+```
+architect[design]    ──→ architect[contract]
+architect[adr]       ──┐ 병렬
 architect[ownership] ──┘
 ```
 
-- **design**: 상세 설계서 작성 (4+1 View, 컴포넌트, API, 에러 처리, Mermaid 다이어그램)
-- **contract**: 설계서에서 도출한 타입 정의
-- 불명확 사항은 질문으로 해소 후 진행
+- 상세 설계서 + Contract + ADR + File Ownership
+- **완료 조건**: design.md + Contract 파일 생성
 
-#### Stage 2: Implement + Test — developer 병렬
+#### Step B: 설계 리뷰 + 구현 계획 + QA Gate
 
-복잡도에 따라 배치:
+- 설계 리뷰 5개 카테고리 OK
+- impl-plan.md + test-plan.md 완성
+- 품질보증 게이트 Phase 1-3 통과
+- **미통과 시 Step A로 되돌아감**
 
-```
-Simple:  developer[single]      → 순차 TDD
-Medium:  developer[BE] + [FE]   → Agent Team 병렬
-Complex: developer[BE] + [FE] + [DB] → Agent Team + tmux 병렬
-```
-
-각 developer가 소유 디렉토리에서 독립 TDD:
+#### Step C: Stage 2 — Implement + Test (TDD)
 
 ```
-RED → GREEN → REFACTOR → COMMIT (각 Sub-task마다)
+Simple:  developer[single]           순차
+Medium:  developer[BE] + [FE]        병렬
+Complex: developer[BE] + [FE] + [DB] 병렬 + tmux
 ```
 
-#### Stage 3: Verify — 4개 에이전트 동시 실행
+각 developer가 **RED → GREEN → REFACTOR → COMMIT** 실행.
+
+**완료 조건**: 모든 Task 구현 + 단위 테스트 PASS + 추적성 갱신
+
+#### Step D: Stage 3 — Verify
 
 ```
-tester[ver]       ──┐
-tester[val]       ──┤ 4개 동시 (Subagent)
-security-auditor  ──┤
-reviewer          ──┘
+tester[ver] + tester[val] + security-auditor + reviewer (4개 동시)
 ```
 
-#### Stage 4+5: QA + Trace — 병렬 실행
+**완료 조건**: VER PASS + VAL PASS + 보안 PASS + 리뷰 PASS
+
+**실패 시**: Step C부터 재실행 (최대 5회)
+
+#### Step E: Stage 4+5 — QA (E2E) + Trace
+
+> **이 Step은 건너뛸 수 없다. 실행하지 않으면 Story는 미완료이다.**
 
 ```
-qa[e2e]  ──┐ 병렬 실행
-trace    ──┘
+qa[e2e] + trace (병렬 실행)
 ```
 
-- **qa**: 실제 인프라 E2E + 통합 + 경계값 테스트
-- **trace**: 추적성 체인 검증 + 고아 항목 탐지 + 갱신
-- QA 완료 후 Trace가 E2E 결과를 추적성에 반영
+**qa[e2e]** (실제 인프라 연결 필수):
+1. `docker compose ps` → 인프라 healthy 확인
+2. E2E 테스트 작성 및 **Bash로 실제 실행**
+3. 통합 E2E (의존 Story 연쇄)
+4. 경계값/에러 시나리오
+5. QA 보고서 생성
 
-#### metrics (백그라운드)
+**trace**:
+1. 추적성 체인 검증 (AC→Task→Code→Test→VER/VAL→QA)
+2. 고아 항목 탐지 + 파일 갱신 + 커버리지 산출
 
-Story 완료 시 metrics 수집 — 다음 Story와 병렬 실행
+**완료 조건**: E2E 전체 PASS + QA 보고서 생성 + 추적성 검증 완료
+
+**QA 실패 시**: Step C부터 재실행 (최대 5회)
+
+#### Step F: Story 완료 확인
+
+```
+Story S{X.Y} 완료 체크리스트:
+  □ design.md + Contract 생성 완료
+  □ 설계 리뷰 통과
+  □ 모든 Task 구현 + 단위 테스트 PASS
+  □ VER + VAL + 보안 + 리뷰 PASS
+  □ E2E 테스트 실행 및 PASS        ← 건너뛰기 금지
+  □ QA 보고서 생성                 ← 건너뛰기 금지
+  □ 추적성 검증 완료               ← 건너뛰기 금지
+
+모든 항목 체크 → Story 완료 → 다음 Story로 진행
+미체크 항목 → 해당 Stage로 되돌아가 보완
+```
 
 ### 3단계: 에이전트 간 피드백
 
-각 Stage 결과에 따라 자동 피드백:
+| 실패 유형 | 되돌아가는 Step | 최대 재시도 |
+|-----------|----------------|-------------|
+| VER/VAL 실패 | Step C → Step D 재실행 | 5회 |
+| E2E 실패 | Step C → Step D → Step E 재실행 | 5회 |
+| Contract 불일치 | Step A → 전체 재실행 | 5회 |
+| 5회 연속 실패 | Story 일시 중지 + 사용자 보고 | - |
 
-```
-VER/VAL 실패 → Stage 2로 되돌아가 수정 → 재검증 (최대 5회)
-E2E 실패   → Stage 2로 되돌아가 수정 → Stage 3, 4 재실행
-추적성 미달 → 테스트 추가 → Stage 3, 4 재검증
-Contract 불일치 → Stage 1로 되돌아가 Contract 갱신
-5회 실패 → 사용자에게 보고
-```
+### Step G: 전체 통합 최종 검증
 
-### 4단계: 전체 통합 최종 검증
+**모든 Story의 Step F 통과 후 반드시 실행. 건너뛰기 금지.**
 
-모든 Story의 5-Stage 완료 후:
-
-1. 전체 프로젝트 빌드 실행
-2. 전체 통합 E2E 테스트 (크로스 Story 시나리오)
+1. 전체 프로젝트 빌드 실행 (Bash)
+2. 전체 통합 E2E 테스트 (Bash로 실제 실행)
 3. 전체 추적성 최종 검증
 4. VER/VAL/QA 통합 보고서 생성
 
-### 5단계: 요약
+**통합 실패 시**: 원인 Story의 해당 Step으로 되돌아가 수정
+
+### 4단계: 요약
 
 ```
 SPEC-{NNN} 구현 완료
 
-파이프라인 (Story별 5-Stage):
-  Story S1.1: Design → Implement ({N}개 테스트) → Verify → QA (E2E {N}개) → Trace ({N}%)
-  Story S1.2: Design → Implement ({N}개 테스트) → Verify → QA (E2E {N}개) → Trace ({N}%)
+Story 루프 결과 (Story별 5-Stage):
+  Story S1.1: Design→Implement({N}테스트)→Verify→QA(E2E {N}개)→Trace({N}%)  ✅
+  Story S1.2: Design→Implement({N}테스트)→Verify→QA(E2E {N}개)→Trace({N}%)  ✅
   전체 통합: 빌드 OK, E2E {pass}/{total}, 추적성 {N}%
 
-테스트 실행:
-  단위 테스트: {pass}/{total} (커버리지 {N}%)
-  E2E 테스트:  {pass}/{total} (Story별 + 전체)
-  추적성:      {N}%
-  피드백 루프: {N}회
+테스트:
+  단위: {pass}/{total} (커버리지 {N}%)
+  E2E:  {pass}/{total} (Story별 + 전체)
+  추적성: {N}%
 
-검증:
-  VER: {pass/fail}
-  VAL: {N}/{N} 수용 기준 충족
-  QA:  {pass/fail}
-  보안: {pass/fail}
-
-커밋: {N}개 ([vibe] 태그 포함)
+검증: VER {pass/fail} | VAL {N}/{N} | QA {pass/fail} | 보안 {pass/fail}
+커밋: {N}개 ([vibe] 태그)
 
 다음: 모두 통과 → PR 리뷰 요청
       실패 항목 → 수정 후 재실행

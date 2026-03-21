@@ -130,16 +130,46 @@ Spec의 기술 요건에 따라 테스트에 필요한 인프라를 로컬에 �
 
 ---
 
-### 3b. Story 단위 5-Stage 실행 사이클
+### 3b. Story 루프 실행 절차
 
-#### Stage 1: Design (설계) — architect 병렬
+**각 Story에 대해 아래 5개 Step을 순서대로 실행한다. 어떤 Step도 건너뛰지 않는다.**
+
+```
+┌─────────────────────────────────────────────────────────┐
+│  for each Story in Pipeline Schedule:                   │
+│                                                         │
+│    Step A: Stage 1 — Design (설계)                      │
+│    Step B: 설계 리뷰 + 구현 계획 + QA Gate              │
+│    Step C: Stage 2 — Implement + Test (TDD)             │
+│    Step D: Stage 3 — Verify (VER/VAL/보안/리뷰)         │
+│    Step E: Stage 4+5 — QA (E2E) + Trace (추적성)  ←필수 │
+│    Step F: Story 완료 확인 (체크리스트)                   │
+│    Step G: metrics 수집 (백그라운드)                      │
+│                                                         │
+│    → Story 완료 조건 미충족 시 해당 Step으로 되돌아감     │
+│    → 5회 연속 실패 시 Story 일시 중지 + 사용자 보고      │
+│                                                         │
+│  end for                                                │
+│                                                         │
+│  Step H: 전체 통합 최종 검증 (모든 Story 완료 후)        │
+└─────────────────────────────────────────────────────────┘
+```
+
+**루프 제어 규칙**:
+- 독립 Story는 동시에 다른 Step에 있을 수 있다
+- 의존 Story는 선행 Story의 Step C 완료 후 투입
+- **Step E (QA+Trace)를 건너뛰고 다음 Story로 진행하는 것은 금지**
+- **Step F (완료 확인)를 통과해야만 Story가 "완료"로 간주**
+
+---
+
+#### Step A: Stage 1 — Design (설계)
 
 > 상세 설계 가이드: `../../skills/vibecmmi-design/SKILL.md` 참조
 
 ```
-architect[design]    ──┐ 병렬 실행
-architect[contract]  ──┤
-architect[adr]       ──┤ (ADR 필요 시)
+architect[design]    ──→ architect[contract] (설계 → Contract 도출)
+architect[adr]       ──┐ 병렬 (필요 시)
 architect[ownership] ──┘
 ```
 
@@ -148,25 +178,27 @@ architect[ownership] ──┘
 3. **architect[adr]**: 기술 결정 필요 시 ADR 작성
 4. **architect[ownership]**: File Ownership 갱신
 
-**참고**: design → contract 의존 시 순차 실행, adr/ownership은 병렬 유지.
+**Stage 1 완료 조건**: design.md + Contract 파일 생성 완료
 
-##### 설계 리뷰 + 구현 계획 게이트 (Stage 1 → Stage 2 전환 조건)
+---
+
+#### Step B: 설계 리뷰 + 구현 계획 + QA Gate
 
 `vibecmmi-design` 4~5단계 및 `vibecmmi-qa-gate` 참조.
 
-| 게이트 항목 | 기준 |
-|------------|------|
-| 설계 리뷰 | 5개 카테고리(설계 원칙/기술 구현/엣지 케이스/성능/보안) 전부 OK |
-| 구현 계획 | impl-plan.md + test-plan.md 완성 |
-| 품질보증 게이트 Phase 1 | 설계→구현 정합성 90%+, Critical 0건 |
-| 품질보증 게이트 Phase 2 | 구현→테스트 정합성 85%+ |
-| 품질보증 게이트 Phase 3 | 종합 정합성 85%+ |
+| 게이트 항목 | 기준 | 미통과 시 |
+|------------|------|-----------|
+| 설계 리뷰 | 5개 카테고리 전부 OK | Step A로 되돌아가 설계 보완 |
+| 구현 계획 | impl-plan.md + test-plan.md 완성 | 계획 보완 |
+| 품질보증 게이트 | Phase 1-3 기준 충족, Critical 0건 | 해당 부분 수정 후 재검증 |
 
-**미통과 시 Stage 2에 진입하지 않는다.**
+**전체 통과해야 Step C로 진입. 미통과 시 Step C에 절대 진입하지 않는다.**
 
-#### Stage 2: Implement + Test (구현 + TDD) — developer 병렬
+---
 
-> TDD 사이클 상세: `../../skills/vibecmmi-developer/SKILL.md` 참조
+#### Step C: Stage 2 — Implement + Test (TDD)
+
+> TDD 사이클 상세: `../../agents/vibecmmi-developer.md` 참조
 
 Planner가 복잡도에 따라 병렬 배치:
 
@@ -177,12 +209,19 @@ Complex: developer[BE] + developer[FE] + developer[DB] 병렬 (tmux)
 ```
 
 각 developer는 Sub-task마다 **RED → GREEN → REFACTOR → COMMIT** TDD 사이클 실행.
-**테스트 실행은 필수. 통과하지 않은 Task는 미완료.**
 
-팀원 간 통신: 공유 모듈/API/DB 스키마 변경 시 관련 팀원에 통보.
-각 Task 완료 시 테스트 결과 기록, 추적성 파일 Source/Test 컬럼 업데이트.
+**Stage 2 완료 조건**:
+- [ ] 모든 Task의 Sub-task 구현 완료
+- [ ] 모든 단위 테스트 실행 및 통과 확인 (Bash로 실제 실행)
+- [ ] 추적성 파일 Source/Test 컬럼 업데이트 완료
 
-#### Stage 3: Verify (검증) — 4개 에이전트 동시 실행
+**완료 조건 미충족 시 Step D로 진행하지 않는다.**
+
+---
+
+#### Step D: Stage 3 — Verify (검증)
+
+**4개 에이전트를 동시 실행한다 (전부 Subagent):**
 
 ```
 tester[ver]       ──┐
@@ -196,81 +235,142 @@ reviewer          ──┘
 - **security-auditor**: 보안 스캔 (읽기 전용)
 - **reviewer**: 코드 품질, CONVENTIONS 준수, AI 패턴 탐지
 
-#### Stage 4+5: QA + Trace — 병렬 실행
+**Stage 3 완료 조건**:
+- [ ] VER: 타입체크 + 린트 + 테스트 + 빌드 전부 PASS
+- [ ] VAL: 이 Story의 모든 AC PASS, Scope Creep 없음
+- [ ] 보안: Critical/High 취약점 0건
+- [ ] 리뷰: Critical 이슈 0건
+
+**실패 시**: Developer에게 구체적 피드백 → 수정 → Step C부터 재실행 (최대 5회)
+**완료 조건 미충족 시 Step E로 진행하지 않는다.**
+
+---
+
+#### Step E: Stage 4+5 — QA (E2E) + Trace (추적성)
+
+> **이 Step은 건너뛸 수 없다. QA와 Trace를 실행하지 않으면 Story는 미완료이다.**
+> QA Agent: `../../agents/vibecmmi-qa.md` 참조
+> Trace: `../../skills/vibecmmi-trace/SKILL.md` 참조
 
 ```
 qa[e2e]  ──┐ 병렬 실행
 trace    ──┘
 ```
 
-**qa[e2e]**: 인프라 상태 확인 → E2E 테스트 (AC 시나리오) → 통합 E2E → 경계값/에러 시나리오
-**trace**: 추적성 체인 검증 (AC→Task→Code→Test→VER/VAL) → 고아 탐지 → 파일 갱신 → 커버리지 산출
+**qa[e2e] — E2E 테스트 (실제 인프라 연결 필수)**:
+1. 인프라 상태 확인: `docker compose ps` → 모든 서비스 healthy 확인
+2. E2E 테스트 작성/실행: 이 Story의 AC를 사용자 시나리오로 변환하여 **Bash로 실제 실행**
+3. 통합 E2E: 의존 Story가 있으면 연쇄 시나리오 실행
+4. 경계값/에러 시나리오: 빈 입력, 최대값, 인증 오류 등
+5. QA 보고서 작성
 
-QA 완료 후 Trace가 E2E 결과를 추적성에 반영.
-- **QA 실패**: Developer 수정 → Stage 2부터 재실행 (최대 5회)
-- **추적성 미달**: 누락 항목 자동 보완 → 보완 불가 시 기록 후 진행
+**trace — 추적성 검증**:
+1. 추적성 체인 검증: AC → Task → Code → Test → VER/VAL → QA
+2. 고아 항목 탐지: Issue 없는 코드, 테스트 없는 코드
+3. 추적성 파일 갱신
+4. 커버리지 % 산출
 
-#### metrics 수집 (백그라운드)
+QA 완료 후 Trace가 E2E 결과를 추적성에 반영한다.
 
-각 Story Stage 5 완료 시 Planner가 metrics 에이전트를 백그라운드 호출. 다음 Story와 병렬.
+**Stage 4+5 완료 조건**:
+- [ ] E2E 테스트를 **실제로 실행**했는가? (실행 로그 확인)
+- [ ] E2E 테스트 전체 PASS인가?
+- [ ] QA 보고서가 생성되었는가?
+- [ ] 추적성 검증이 완료되었는가?
+- [ ] 추적성 커버리지가 기록되었는가?
+
+**QA 실패 시**: Developer 수정 → Step C (Stage 2)부터 재실행 (최대 5회)
+**추적성 미달 시**: 누락 항목 자동 보완 → 보완 불가 시 기록 후 진행
+
+---
+
+#### Step F: Story 완료 확인
+
+**다음 체크리스트를 모두 통과해야 이 Story가 "완료"로 간주된다.**
+**하나라도 미통과 시 해당 Step으로 되돌아가 보완한다.**
+
+```
+Story S{X.Y} 완료 체크리스트:
+  [Stage 1] □ design.md 생성 완료
+  [Stage 1] □ Contract 파일 생성 완료
+  [Gate  ] □ 설계 리뷰 통과 (전 카테고리 OK)
+  [Gate  ] □ impl-plan.md + test-plan.md 완성
+  [Stage 2] □ 모든 Task 구현 완료
+  [Stage 2] □ 모든 단위 테스트 실행 및 PASS
+  [Stage 3] □ VER PASS (타입/린트/테스트/빌드)
+  [Stage 3] □ VAL PASS (AC 전체 충족)
+  [Stage 3] □ 보안 스캔 PASS
+  [Stage 3] □ 코드 리뷰 PASS
+  [Stage 4] □ E2E 테스트 실행 및 PASS       ← 건너뛰기 금지
+  [Stage 4] □ QA 보고서 생성                 ← 건너뛰기 금지
+  [Stage 5] □ 추적성 검증 완료               ← 건너뛰기 금지
+  [Stage 5] □ 추적성 커버리지 기록            ← 건너뛰기 금지
+```
+
+**모든 항목 체크 → Story 완료 → 다음 Story로 진행**
+**미체크 항목 있음 → 해당 Stage로 되돌아가 보완**
+
+---
+
+#### Step G: metrics 수집 (백그라운드)
+
+Story 완료 확인(Step F) 통과 후, Planner가 metrics 에이전트를 백그라운드 호출.
+다음 Story와 병렬 실행하므로 Pipeline을 블로킹하지 않는다.
 
 ---
 
 ### 3c. 에이전트 간 통신 규칙
 
-#### 피드백 루프 (역방향)
-
-| 발신 | 수신 | 트리거 |
-|------|------|--------|
-| QA | Implement | E2E 실패 (예: DB 외래키 제약 위반) → 즉시 수정 |
-| Verify | Implement | AC 테스트 실패 → 즉시 수정 |
-| Verify | Design | Contract 필드 누락 → Contract 갱신 |
-| Trace | QA/Verify | AC에 대한 테스트 미존재 → 테스트 추가 요청 |
-| Implement | Design | Contract에 누락 정의 → Contract 보강 |
-
-#### 전파 (순방향)
-
-| 발신 | 수신 | 트리거 |
-|------|------|--------|
-| Design | Implement | Contract 변경 통보 → 다음 Task부터 반영 |
-| Implement | Verify | Task 완료/테스트 통과 → 검증 시작 |
-| Verify | QA | VER/VAL 통과 → E2E 시작 |
-| QA | Trace | E2E 통과 → 추적성 검증 시작 |
-
-#### 교차 Story 통신
-
-- Story A Implement → Story B Design: 공유 모듈 생성 통보 → B가 import 반영
-- Story A QA 실패 → 의존하는 Story B Implement 일시중지
+| 방향 | 발신 | 수신 | 트리거 |
+|------|------|------|--------|
+| 역방향 | QA | Developer | E2E 실패 → 즉시 수정 |
+| 역방향 | Verify | Developer | AC 테스트 실패 → 즉시 수정 |
+| 역방향 | Verify | Architect | Contract 필드 누락 → Contract 갱신 |
+| 역방향 | Trace | QA/Verify | 테스트 미존재 → 테스트 추가 요청 |
+| 역방향 | Developer | Architect | Contract 누락 → Contract 보강 |
+| 순방향 | Architect | Developer | Contract 변경 통보 |
+| 순방향 | Developer | Verify | Task 완료 → 검증 시작 |
+| 순방향 | Verify | QA | VER/VAL 통과 → E2E 시작 |
+| 순방향 | QA | Trace | E2E 통과 → 추적성 검증 시작 |
+| 교차 | Story A | Story B | 공유 모듈 통보 / QA 실패 시 의존 Story 일시중지 |
 
 ---
 
 ### 3d. 실패 처리
 
-| 실패 유형 | 처리 |
-|-----------|------|
-| 테스트 실패 (Stage 2) | 즉시 수정 → 재실행 (최대 5회) → 5회 실패 시 사용자 보고 |
-| VER/VAL 실패 (Stage 3) | Implement에 전달 → 수정 → Stage 3 재실행 |
-| E2E 실패 (Stage 4) | Developer 수정 → Stage 2부터 재실행; Contract 문제 시 Stage 1부터 |
-| 추적성 미달 (Stage 5) | 누락 테스트 자동 추가 → 재검증; 자동 보완 불가 시 기록 후 진행 |
-| Contract 불일치 (Stage 2) | Contract 직접 수정 금지 → Design에 변경 요청 → ADR → Stage 1부터 |
-| 5회 연속 실패 (전 Stage) | Story 일시 중지, 사용자에게 보고 |
+| 실패 유형 | 되돌아가는 Step | 최대 재시도 |
+|-----------|----------------|-------------|
+| 테스트 실패 (Stage 2) | Step C 내부에서 즉시 수정 | 5회 |
+| VER/VAL 실패 (Stage 3) | Step C → Step D 재실행 | 5회 |
+| E2E 실패 (Stage 4) | Step C → Step D → Step E 재실행 | 5회 |
+| 추적성 미달 (Stage 5) | 자동 보완 시도, 불가 시 기록 후 진행 | - |
+| Contract 불일치 | Step A → 전체 재실행 | 5회 |
+| 5회 연속 실패 | Story 일시 중지 + 사용자 보고 | - |
 
-### 체크포인트 4 (조건부): 실패 시만
+### 체크포인트 4 (조건부): 5회 실패 시
 - 실패 Story/Stage, 테스트 결과, 추적성 현황, 시도한 수정 내용 보고
 - 사용자 판단 요청: 수정 계속? 스킵? 스펙 변경?
 
 ---
 
-### 3e. 전체 Story 완료 후 — 통합 최종 검증
+### Step H: 전체 Story 완료 후 — 통합 최종 검증
 
-모든 Story의 5-Stage 사이클 완료 후 프로젝트 전체 최종 검증:
+**모든 Story의 Step F (완료 확인)를 통과한 후, 반드시 이 Step을 실행한다.**
+**이 Step을 건너뛰고 Phase 4 (RELEASE)로 진행하는 것은 금지.**
 
-1. **전체 빌드 확인**
-2. **전체 통합 E2E 테스트** — 크로스 Story 시나리오 + 전체 사용자 여정
+1. **전체 빌드 확인**: 프로젝트 전체 빌드 실행 (Bash)
+2. **전체 통합 E2E 테스트**: 크로스 Story 시나리오 + 전체 사용자 여정 (Bash로 실행)
 3. **최종 VER/VAL 통합 보고서 생성**
 4. **최종 QA 보고서 생성**: `.vibecmmi/docs/qa-report-SPEC-{NNN}.md`
-5. **전체 추적성 최종 검증** — 모든 AC 체인 완전성, 커버리지 % 산출
-6. **통합 실패 시**: 원인 Story의 해당 Stage로 되돌아가 수정
+5. **전체 추적성 최종 검증**: 모든 AC 체인 완전성, 커버리지 % 산출
+
+**Step H 완료 조건**:
+- [ ] 전체 빌드 PASS
+- [ ] 전체 통합 E2E PASS
+- [ ] 통합 보고서 생성 완료
+- [ ] 전체 추적성 100% (또는 미달 사유 기록)
+
+**통합 실패 시**: 원인 Story의 해당 Step으로 되돌아가 수정 후, Step H 재실행
 
 ---
 

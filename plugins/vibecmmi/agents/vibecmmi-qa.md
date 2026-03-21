@@ -79,17 +79,25 @@ E2E 테스트 파일: `tests/e2e/` 또는 `e2e/` 디렉토리
 #### 1c. E2E 테스트 실행
 
 ```bash
-# 웹 프론트엔드
+# Backend E2E (API 전체 플로우)
+dotenv -e .env.test -- npx vitest run tests/e2e/api/
+# 또는: dotenv -e .env.test -- pytest tests/e2e/
+
+# Frontend E2E (브라우저 기반 — Playwright 사용)
 npx playwright test
+# 또는: npx cypress run
 
-# API
-npx vitest run tests/e2e/  # 또는 pytest tests/e2e/
-
-# 전체
-npm run test:e2e  # package.json에 정의된 경우
+# 전체 (BE + FE)
+npm run test:e2e
 ```
 
 **반드시 Bash 도구로 실제 실행한다. 실행하지 않고 보고서를 작성하지 않는다.**
+
+**FE E2E 테스트 필수 사항**:
+- FE가 있는 프로젝트는 반드시 **브라우저 기반 E2E** (Playwright/Cypress)를 실행한다
+- API 테스트만 하고 브라우저 E2E를 빠뜨리는 것은 금지
+- Playwright가 미설치면 `npx playwright install`로 설치 후 실행
+- 핵심 사용자 여정(로그인 → 메인 기능 → 결과 확인)을 브라우저에서 테스트
 
 ### 2. 통합 테스트 (Integration)
 

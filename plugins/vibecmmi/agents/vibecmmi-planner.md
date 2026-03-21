@@ -26,9 +26,12 @@ VibeCMMI 방법론의 **오케스트레이터**. 전체 개발 생명주기를 �
 
 | 복잡도 | 판단 기준 | 배치 방식 |
 |--------|-----------|-----------|
-| **Simple** | 단일 레이어, 1-2 파일 | Developer 1명 (Subagent) |
-| **Medium** | FE+BE, 3-10 파일 | Agent Team (FE + BE 병렬) |
-| **Complex** | 3+ 레이어, 10+ 파일, DB 포함 | Agent Team (FE + BE + DB 병렬) + tmux |
+| **Simple** | BE only 또는 FE only, 1-5 파일, API 0-2개, UI 0-2개 | Subagent — BE→FE 순차 실행 (FE 빠뜨리기 금지) |
+| **Medium** | BE+FE, 6-15 파일, API 3-7개, UI 3-8개 | Agent Team (BE + FE 병렬) |
+| **Complex** | BE+FE+DB 변경, 16+ 파일, API 8+개, UI 9+개 | Agent Team (BE + FE + DB 병렬) + tmux |
+
+**판단 규칙**: 하나라도 상위 기준에 해당하면 상위 복잡도를 적용한다.
+**필수 규칙**: Simple에서도 FE Task가 있으면 반드시 FE도 구현한다 (BE만 하고 끝내기 금지).
 
 ### Stage별 병렬 배치 계획
 

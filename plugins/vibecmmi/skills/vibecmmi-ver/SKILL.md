@@ -82,6 +82,20 @@ description: >
 
 Contract이 없으면 N/A로 표기합니다.
 
+### 검사 6: Frontend 검증 (FE가 있는 프로젝트만)
+
+FE 코드가 존재하면 (`src/components/` 또는 `src/pages/` 디렉토리 존재 시) 반드시 실행한다.
+
+| 검사 | 명령어 | 통과 기준 |
+|------|--------|----------|
+| 컴포넌트 테스트 | `npx vitest run tests/components/` | 전체 통과 |
+| 페이지 테스트 | `npx vitest run tests/pages/` | 전체 통과 |
+| 훅 테스트 | `npx vitest run tests/hooks/` | 전체 통과 |
+| FE 빌드 | `npm run build` (Next.js/Vite 등) | 종료 코드 0 |
+| 접근성 검사 | `npx axe` 또는 린트 규칙 내 접근성 검사 | Critical 위반 0개 |
+
+**FE 코드가 존재하는데 FE 테스트를 실행하지 않으면 VER PASS를 발행하지 않는다.**
+
 ## 3단계: VER 보고서 생성
 
 이 검증이 어떤 SPEC을 대상으로 하는지 확인합니다:
@@ -104,6 +118,9 @@ Date: {YYYY-MM-DD}
 | Unit Tests | ✅/❌ | {통과}/{전체} (커버리지 {N}%) |
 | Build | ✅/❌ | {종료 코드, 에러 요약} |
 | Contract Compliance | ✅/❌/N/A | {불일치 세부사항} |
+| Frontend Tests | ✅/❌/N/A | {통과}/{전체} (FE 커버리지 {N}%) |
+| FE Build | ✅/❌/N/A | {종료 코드} |
+| Accessibility | ✅/❌/N/A | {Critical 위반 수} |
 
 **VER Verdict: ✅ PASS / ❌ FAIL**
 ```

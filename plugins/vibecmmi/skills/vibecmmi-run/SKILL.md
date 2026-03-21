@@ -200,22 +200,33 @@ architect[ownership] ──┘
 
 > TDD 사이클 상세: `../../agents/vibecmmi-developer.md` 참조
 
-Planner가 복잡도에 따라 병렬 배치:
+Planner가 복잡도에 따라 실행 모드를 결정한다:
+
+| 판단 항목 | Subagent (순차) | Agent Team 2명 (병렬) | Agent Team 3명 (병렬+tmux) |
+|-----------|-----------------|----------------------|---------------------------|
+| 레이어 | BE only 또는 FE only | BE + FE | BE + FE + DB 변경 |
+| 변경 파일 수 | 1-5 | 6-15 | 16+ |
+| API 엔드포인트 | 0-2 | 3-7 | 8+ |
+| UI 화면/컴포넌트 | 0-2 | 3-8 | 9+ |
+
+**하나라도 상위 기준에 해당하면 상위 모드를 적용한다.**
 
 ```
-Simple:  developer[single] 순차
-Medium:  developer[BE] + developer[FE] 병렬
-Complex: developer[BE] + developer[FE] + developer[DB] 병렬 (tmux)
+Subagent 모드: developer가 BE Task → FE Task 순차 실행 (FE 빠뜨리기 금지)
+Agent Team 2명: developer[BE] + developer[FE] 병렬 실행
+Agent Team 3명: developer[BE] + developer[FE] + developer[DB] 병렬 (tmux)
 ```
 
 각 developer는 Sub-task마다 **RED → GREEN → REFACTOR → COMMIT** TDD 사이클 실행.
+**BE만 구현하고 FE를 빠뜨리는 것은 절대 금지.**
 
 **Stage 2 완료 조건**:
-- [ ] 모든 Task의 Sub-task 구현 완료
-- [ ] 모든 단위 테스트 실행 및 통과 확인 (Bash로 실제 실행)
+- [ ] Backend Task 전체 구현 + 테스트 PASS
+- [ ] Frontend Task 전체 구현 + 테스트 PASS (FE 있으면 필수)
+- [ ] BE+FE 전체 테스트 실행 시 회귀 없음
 - [ ] 추적성 파일 Source/Test 컬럼 업데이트 완료
 
-**완료 조건 미충족 시 Step D로 진행하지 않는다.**
+**BE만 완료하고 FE가 남아있으면 Stage 2는 미완료. Step D로 진행하지 않는다.**
 
 ---
 

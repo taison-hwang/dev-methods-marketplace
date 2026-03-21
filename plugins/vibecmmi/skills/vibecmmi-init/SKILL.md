@@ -162,6 +162,7 @@ ls .vibecmmi/hooks/
   - `vibecmmi-trace` → 추적성 감사
   - `vibecmmi-baseline` → 배포 준비 게이트
   - `vibecmmi-car` → 근본 원인 분석
+  - `vibecmmi-sync` → 문서 동기화 (수동 코드 변경 후 문서 현행화)
 - 사용 가능한 에이전트 및 명령어
 
 ## 7단계: 작성 후 검증

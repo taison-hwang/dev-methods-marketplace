@@ -37,6 +37,25 @@ ls .vibecmmi/SCOPE.md 2>/dev/null
 | SPEC 있음, 인프라 준비됨, 구현 안 됨 | **Phase 3 (PIPELINE)**부터 시작 |
 | Pipeline 완료, 배포 미진행 | **Phase 4 (RELEASE)**부터 시작 |
 
+### 수동 변경 감지 (Pipeline 재진입 시)
+
+Pipeline을 재개하기 전에, 마지막 [vibe] 커밋 이후 수동 변경이 있었는지 확인한다:
+
+```bash
+LAST_VIBE=$(git log --oneline --grep="\[vibe\]" -1 --format="%H" 2>/dev/null)
+if [ -n "$LAST_VIBE" ]; then
+  MANUAL_CHANGES=$(git log --oneline "$LAST_VIBE"..HEAD --invert-grep --grep="\[vibe\]" 2>/dev/null | wc -l)
+  echo "수동 변경 커밋: $MANUAL_CHANGES 건"
+fi
+```
+
+**수동 변경이 감지되면**:
+1. 사용자에게 "문서 현행화(vibecmmi-sync)를 먼저 실행하시겠습니까?" 확인
+2. 확인 시 → `vibecmmi-sync` 실행 → 문서 갱신 → Pipeline 재개
+3. 건너뛸 시 → 문서와 코드 불일치 위험을 알리고 진행
+
+> 세부 절차: `../../skills/vibecmmi-sync/SKILL.md` 참조
+
 ---
 
 ## Phase 1: INIT — 프로젝트 초기화

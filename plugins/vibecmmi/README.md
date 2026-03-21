@@ -35,7 +35,7 @@
 | `vibecmmi-metrics` | 메트릭 수집 (Story별) | Haiku | Subagent |
 | `vibecmmi-deployer` | Baseline Gate 및 배포 | Sonnet | Subagent |
 
-### 스킬 (13개)
+### 스킬 (14개)
 
 | Skill | 용도 |
 |-------|------|
@@ -52,6 +52,7 @@
 | `vibecmmi-trace` | 추적성 검증 |
 | `vibecmmi-baseline` | 배포 전 Baseline Gate |
 | `vibecmmi-car` | 근본원인 분석 (5 Whys) |
+| `vibecmmi-sync` | 문서 동기화 (수동 코드 변경 후 현행화) |
 
 ### 명령어 (3개)
 

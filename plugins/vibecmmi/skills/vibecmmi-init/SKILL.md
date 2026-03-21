@@ -3,48 +3,49 @@ name: vibecmmi-init
 description: >
   VibeCMMI 프로젝트 초기화 및 새 프로젝트 생성. .vibecmmi/ 디렉토리 구조, 프로젝트 스코프,
   코딩 컨벤션, 아키텍처 문서, 품질 게이트 훅을 자동으로 생성합니다.
-  Use this whenever someone asks to create a new project, start a project, initialize VibeCMMI,
-  scaffold an application, set up a development environment, or bootstrap a codebase.
-  Triggers for: "프로젝트 만들어줘", "새 프로젝트", "프로젝트 초기화", "개발 시작",
-  "프로젝트 셋업", "create project", "init project", or any project setup request.
-  Also use /vibecmmi-init command for explicit invocation.
+  새 프로젝트 생성, 프로젝트 시작, VibeCMMI 초기화, 애플리케이션 스캐폴딩,
+  개발 환경 설정, 코드베이스 부트스트랩 요청 시 사용합니다.
+  트리거: "프로젝트 만들어줘", "새 프로젝트", "프로젝트 초기화", "개발 시작",
+  "프로젝트 셋업", "create project", "init project", 또는 모든 프로젝트 셋업 요청.
+  명시적 호출 시 /vibecmmi-init 명령어도 사용 가능합니다.
 ---
 
-# VibeCMMI Project Initialization
+# VibeCMMI 프로젝트 초기화
 
-Set up a new project with the VibeCMMI lightweight CMMI methodology.
-Creates `.vibecmmi/` directory with all necessary documents, conventions, and quality gate hooks.
+VibeCMMI 경량 CMMI 방법론으로 새 프로젝트를 셋업합니다.
+필요한 모든 문서, 컨벤션, 품질 게이트 훅이 포함된 `.vibecmmi/` 디렉토리를 생성합니다.
 
 > **Document I/O Rules**: 모든 문서 읽기/쓰기는 `../../references/document-io-rules.md`의 공통 규칙을 따른다.
-> 핵심: 150라인 초과 시 분할, 컬렉션에는 index.md 필수, 기존 파일은 갱신(UPDATE), 쓰기 후 검증.
+> 핵심: 500라인 초과 시 분할, 컬렉션에는 index.md 필수, 기존 파일은 갱신(UPDATE), 쓰기 후 검증.
 
-## Step 1: Gather Project Information
+## 1단계: 프로젝트 정보 수집
 
-Have a brief conversation with the user. Ask for:
+사용자와 간단한 대화를 나눈다. 다음을 확인한다:
 
-1. **Project name** — identifier for the project
-2. **Purpose** — what problem does it solve? (1-2 sentences)
-3. **Target users** — who will use this?
-4. **Key features** — 3-5 main capabilities
+1. **프로젝트 이름** — 프로젝트 식별자
+2. **목적** — 어떤 문제를 해결하는가? (1-2문장)
+3. **대상 사용자** — 누가 사용하는가?
+4. **핵심 기능** — 3-5개 주요 기능
+5. **문서 언어** — 기본은 한국어. 다른 언어 원하면 확인 (English, 日本語 등)
 
-If the project already has code, check for existing config files (`package.json`, `requirements.txt`, `go.mod`, `Cargo.toml`, `pyproject.toml`) and use them to inform your tech stack recommendation.
+프로젝트에 이미 코드가 있으면, 기존 설정 파일(`package.json`, `requirements.txt`, `go.mod`, `Cargo.toml`, `pyproject.toml`)을 확인하여 기술 스택 추천에 참고한다.
 
-## Step 2: Recommend & Confirm Tech Stack
+## 2단계: 기술 스택 추천 및 확인
 
-Analyze the requirements and recommend a stack across 4 categories.
-Present 2-3 options per category, marking your recommendation with "(Recommended)":
+요구사항을 분석하여 4개 카테고리에 걸쳐 스택을 추천한다.
+카테고리당 2-3개 옵션을 제시하고, 추천 항목에 "(권장)"을 표시한다:
 
-| Category | What to recommend |
-|----------|-------------------|
-| **Frontend** | Framework + language. Skip if CLI/API-only project. |
-| **Backend** | Framework + language |
-| **Database** | Database + ORM/driver. Skip if not needed. |
-| **Deployment** | Hosting + CI/CD |
+| 카테고리 | 추천 내용 |
+|----------|-----------|
+| **Frontend** | 프레임워크 + 언어. CLI/API 전용 프로젝트면 생략. |
+| **Backend** | 프레임워크 + 언어 |
+| **데이터베이스** | 데이터베이스 + ORM/드라이버. 필요 없으면 생략. |
+| **배포** | 호스팅 + CI/CD |
 
-For each option, briefly explain why it fits this project.
-Get explicit user confirmation before proceeding.
+각 옵션에 대해 이 프로젝트에 적합한 이유를 간략히 설명한다.
+진행 전에 명시적인 사용자 확인을 받는다.
 
-## Step 3: Create Directory Structure
+## 3단계: 디렉토리 구조 생성
 
 ```bash
 mkdir -p .vibecmmi/contracts
@@ -52,66 +53,66 @@ mkdir -p .vibecmmi/hooks
 mkdir -p .vibecmmi/docs/{adr,specs,car,metrics,traceability}
 ```
 
-## Step 4: Install Hook Scripts
+## 4단계: 훅 스크립트 설치
 
-Copy the 4 hook scripts from this plugin's `scripts/` directory (relative to this skill: `../../scripts/`) into `.vibecmmi/hooks/`.
+이 플러그인의 `scripts/` 디렉토리(이 스킬 기준 상대 경로: `../../scripts/`)에서 4개의 훅 스크립트를 `.vibecmmi/hooks/`로 복사한다.
 
-Read each script from the plugin source and write it **unchanged** to the project:
+플러그인 소스에서 각 스크립트를 읽고 **변경 없이** 프로젝트에 작성한다:
 
-| Script | What it does |
-|--------|-------------|
-| `protect-contracts.py` | Locks `.vibecmmi/contracts/` — only Architect agent can modify |
-| `enforce-commit-format.py` | Validates `[vibe] summary \| spec: SPEC-NNN \| issue: #N` commit format |
-| `verify-baseline-gate.py` | Blocks `git tag` without VER/VAL gate approval |
-| `log-agent-metrics.py` | Records agent session activity for metrics |
+| 스크립트 | 기능 |
+|----------|------|
+| `protect-contracts.py` | `.vibecmmi/contracts/` 잠금 — Architect 에이전트만 수정 가능 |
+| `enforce-commit-format.py` | `[vibe] summary \| spec: SPEC-NNN \| story: S{X.Y} \| task: T{X.Y.Z}` 커밋 형식 검증 |
+| `verify-baseline-gate.py` | VER/VAL 게이트 승인 없이 `git tag` 차단 |
+| `log-agent-metrics.py` | 에이전트 세션 활동을 메트릭으로 기록 |
 
-After copying, verify all 4 files exist:
+복사 후 4개 파일 모두 존재하는지 확인:
 ```bash
 ls .vibecmmi/hooks/
 ```
 
-## Step 5: Generate Project Documents
+## 5단계: 프로젝트 문서 생성
 
-Use the project info from Step 1 and confirmed tech stack from Step 2.
-Templates are available at `../../templates/` — use them as starting points but fill in **real content, not placeholders**.
+1단계의 프로젝트 정보와 2단계에서 확인된 기술 스택을 사용한다.
+템플릿은 `../../templates/`에서 사용 가능 — 출발점으로 사용하되 **플레이스홀더가 아닌 실제 내용**으로 채운다.
 
 ### Document I/O 규칙 적용
 
 - 모든 컬렉션 디렉토리(specs, adr, car, traceability, metrics)에 `index.md` 생성
-- 각 문서는 150라인 이하로 유지
+- 각 문서는 500라인 이하로 유지
 - 파일 생성 후 반드시 Glob/ls로 존재 확인
 - 기존 파일이 있으면 갱신(UPDATE), 덮어쓰기 금지
 
-### Required files:
+### 필수 파일:
 
 **`.vibecmmi/SCOPE.md`**
-- Project name, purpose, target users, in-scope features (from Step 1)
-- Out-of-scope items (infer reasonable boundaries)
-- Success criteria and constraints
+- 프로젝트 이름, 목적, 대상 사용자, 범위 내 기능 (1단계에서 수집)
+- 범위 외 항목 (합리적 경계 추론)
+- 성공 기준 및 제약 사항
 
-**`.vibecmmi/CONVENTIONS.md`** — Tailor rules to the chosen stack:
+**`.vibecmmi/CONVENTIONS.md`** — 선택한 스택에 맞게 규칙 조정:
 - Python → snake_case, Black, isort, pytest, type hints
 - Go → gofmt, golint, exported naming, error wrapping patterns
 - TypeScript → ESLint, Prettier, strict mode, camelCase
 - React/Next.js → component naming, hook rules, Server vs Client Components
 - Rust → ownership patterns, clippy rules, cargo fmt
-- Skip sections entirely for unused layers
-- Always include: General Rules, AI Coding Rules, Security Rules, Forbidden Patterns
+- 사용하지 않는 레이어의 섹션은 완전히 생략
+- 항상 포함: General Rules, AI Coding Rules, Security Rules, Forbidden Patterns
 
 **`.vibecmmi/docs/architecture.md`**
-- System overview (text-based architecture diagram)
-- Component descriptions matching chosen stack
-- Data flow and key integration points
+- 시스템 개요 (텍스트 기반 아키텍처 다이어그램)
+- 선택한 스택에 맞는 컴포넌트 설명
+- 데이터 흐름 및 주요 통합 포인트
 
 **`.vibecmmi/docs/traceability/index.md`** — 추적성 전체 요약 (빈 템플릿)
 
 **`.vibecmmi/docs/risk-register.md`**
-- AI-specific risks (hallucinated packages, scope creep, generated dead code)
-- Stack-specific risks
+- AI 관련 위험 (환각 패키지, 스코프 크리프, 생성된 죽은 코드)
+- 스택 관련 위험
 
 **`.vibecmmi/docs/file-ownership.md`**
-- Map directories to backend/frontend/shared ownership
-- Match the actual directory structure of the chosen stack
+- 디렉토리를 backend/frontend/shared 소유권으로 매핑
+- 선택한 스택의 실제 디렉토리 구조에 맞춤
 
 **`.vibecmmi/docs/adr/index.md`** — ADR 목록 인덱스
 **`.vibecmmi/docs/adr/ADR-001-tech-stack-selection.md`** — 첫 번째 ADR
@@ -127,39 +128,43 @@ Templates are available at `../../templates/` — use them as starting points bu
 ### 컬렉션 index.md 생성 예시
 
 ```markdown
-# Feature Specs — Index
+# Feature Spec — 인덱스
 
-> Total: 0 specs | Last updated: {date}
+> 총: 0개 Spec | 최종 갱신: {날짜}
 
-| Spec | Name | ACs | Tasks | Status | Path |
-|------|------|-----|-------|--------|------|
-| (no specs yet) | | | | | |
+| Spec | 이름 | AC | 업무 | 상태 | 경로 |
+|------|------|----|------|------|------|
+| (아직 Spec 없음) | | | | | |
 ```
 
-## Step 6: Create or Update CLAUDE.md
+## 6단계: CLAUDE.md 생성 또는 갱신
 
-If `CLAUDE.md` exists, **Read로 먼저 읽은 후 Edit으로 VibeCMMI 섹션만 추가/갱신**한다.
-If it doesn't exist, Write로 새로 생성한다.
+`CLAUDE.md`가 존재하면, **Read로 먼저 읽은 후 Edit으로 VibeCMMI 섹션만 추가/갱신**한다.
+존재하지 않으면 Write로 새로 생성한다.
 
-Include these with **actual values** (not placeholders):
-- Project name and description
-- Tech stack details
-- 5 VibeCMMI core rules
-- File ownership rules matching the chosen stack
-- Reference document paths
-- Available skills workflow:
-  - `vibecmmi-run` → **전체 워크플로우 자동 실행** (init → spec → design → implement → verify → release)
-  - `vibecmmi-init` → Project setup
-  - `vibecmmi-spec` → Requirements → Spec → WBS → Issues
-  - `vibecmmi-adr` → Technical decision records
-  - `vibecmmi-ver` → Technical verification
-  - `vibecmmi-val` → Requirements validation
-  - `vibecmmi-trace` → Traceability audit
-  - `vibecmmi-baseline` → Deployment readiness gate
-  - `vibecmmi-car` → Root cause analysis
-- Available agents and commands
+다음을 **실제 값**으로 포함한다 (플레이스홀더가 아닌):
+- 프로젝트 이름 및 설명
+- 기술 스택 상세
+- VibeCMMI 5대 핵심 규칙
+- 선택한 스택에 맞는 파일 소유권 규칙
+- 참조 문서 경로
+- 사용 가능한 스킬 워크플로우:
+  - `vibecmmi-run` → **전체 워크플로우 자동 실행** (init → spec → infra → pipeline → QA → release)
+  - `vibecmmi-init` → 프로젝트 초기화
+  - `vibecmmi-spec` → 요구사항 → Spec → 계층적 WBS → Issues
+  - `vibecmmi-design` → 상세 설계 (4+1 View, 컴포넌트, API, 에러 처리) + 설계 리뷰 + 구현 계획
+  - `vibecmmi-test-plan` → 풀스택 테스트 계획 (L1 단위/L2 통합/L3 E2E)
+  - `vibecmmi-qa-gate` → 품질보증 게이트 (설계↔구현↔테스트 정합성 검증)
+  - `vibecmmi-infra` → 테스트 인프라 준비 (DB, 캐시, 스토리지 등)
+  - `vibecmmi-adr` → 기술 결정 기록
+  - `vibecmmi-ver` → 기술 검증
+  - `vibecmmi-val` → 요구사항 검증
+  - `vibecmmi-trace` → 추적성 감사
+  - `vibecmmi-baseline` → 배포 준비 게이트
+  - `vibecmmi-car` → 근본 원인 분석
+- 사용 가능한 에이전트 및 명령어
 
-## Step 7: Post-Write Verification
+## 7단계: 작성 후 검증
 
 모든 파일 생성 후 검증:
 ```bash
@@ -174,15 +179,15 @@ ls .vibecmmi/hooks/*.py
 
 누락된 파일이 있으면 즉시 생성한다.
 
-## Step 8: Report & Next Steps
+## 8단계: 보고 및 다음 단계
 
-Show a completion summary listing all created files and next steps:
-1. Review `.vibecmmi/SCOPE.md` — adjust if needed
-2. Review `.vibecmmi/CONVENTIONS.md` — add team preferences
-3. Start building: describe a feature to implement
+생성된 모든 파일과 다음 단계를 포함한 완료 요약을 표시한다:
+1. `.vibecmmi/SCOPE.md` 검토 — 필요 시 조정
+2. `.vibecmmi/CONVENTIONS.md` 검토 — 팀 선호사항 추가
+3. 구현 시작: 구현할 기능을 설명
 
-## Important Notes
+## 중요 사항
 - 기존 파일 처리: **갱신(UPDATE)이 기본** — Read → Edit (전체 덮어쓰기 금지)
-- `.vibecmmi/` should be version controlled (don't add to .gitignore)
-- Safe to run on projects that already have code
-- If CLAUDE.md already exists, append the VibeCMMI section without removing existing content
+- `.vibecmmi/`는 버전 관리 대상이다 (.gitignore에 추가하지 않는다)
+- 이미 코드가 있는 프로젝트에서도 안전하게 실행 가능
+- CLAUDE.md가 이미 존재하면 기존 내용을 제거하지 않고 VibeCMMI 섹션을 추가

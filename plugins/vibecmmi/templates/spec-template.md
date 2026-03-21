@@ -1,53 +1,135 @@
-# SPEC-{{NNN}}: {{Feature Name}}
+# SPEC-{{번호}}: {{기능명}}
 
-> VibeCMMI RD (Spec Driven Requirements)
+> VibeCMMI RD (Spec 기반 요구사항 정의)
 
-## Overview
-{{Purpose and background of this feature.}}
+## 프로젝트 배경 및 과제 인식
 
-## Acceptance Criteria
+### 배경
+{{프로젝트 발생 경위, 비즈니스 과제, 조직 상황}}
 
-### AC-1: {{Criterion Name}}
-- **Given**: {{Precondition}}
-- **When**: {{User/system action}}
-- **Then**: {{Expected result}}
+### 현재 상황
+{{기존 시스템의 문제점, 이용자의 실제 업무 흐름, 제약}}
 
-### AC-2: {{Criterion Name}}
-- **Given**: {{Precondition}}
-- **When**: {{User/system action}}
-- **Then**: {{Expected result}}
+### 해결할 과제
+{{표면적 요구가 아닌 본질적 과제, 해결 시 기대 효과}}
 
-### AC-3: {{Criterion Name}}
-- **Given**: {{Precondition}}
-- **When**: {{User/system action}}
-- **Then**: {{Expected result}}
+## 시스템 목적 및 개요
+{{이 기능이 실현하고자 하는 것의 전체 이미지}}
 
-## Technical Requirements
-- {{Specific technical requirement 1}}
-- {{Specific technical requirement 2}}
+## 이해관계자
 
-## Non-Functional Requirements
-- **Performance**: {{Response time, throughput, etc.}}
-- **Security**: {{Authentication, authorization, data protection}}
-- **Accessibility**: {{If applicable}}
+| 이해관계자 | 역할 | 관심사 | 제약 |
+|------------|------|--------|------|
+| {{이해관계자1}} | {{역할}} | {{관심사}} | {{제약}} |
 
-## File Ownership Hints
-For Agent Team parallel implementation:
-- **Backend**: {{Expected BE files/directories}}
-- **Frontend**: {{Expected FE files/directories}}
-- **Shared**: {{Contracts, DB schema, etc.}}
+## 수용 기준
 
-## Constraints
-- {{Technical/business constraints}}
+### AC-1: {{기준명}}
+- **Given**: {{전제 조건}}
+- **When**: {{사용자/시스템 행동}}
+- **Then**: {{예상 결과}}
 
-## Dependencies
-- Preceding Spec: {{If any, otherwise "None"}}
-- Related ADR: {{If any}}
-- Related Contract: .vibecmmi/contracts/{{filename}}
+### AC-2: {{기준명}}
+- **Given**: {{전제 조건}}
+- **When**: {{사용자/시스템 행동}}
+- **Then**: {{예상 결과}}
 
-## Related Issues
-- #{{issue_number}}: {{Issue title}}
+### AC-3: {{기준명}} (경계 조건)
+- **Given**: {{전제 조건}}
+- **When**: {{사용자/시스템 행동}}
+- **Then**: {{예상 결과}}
+
+## 기술 요구사항
+- {{구체적 기술 요구사항 1}}
+- {{구체적 기술 요구사항 2}}
+
+## 비기능 요구사항
+
+| 품질 특성 | 목표값 | 비고 |
+|-----------|--------|------|
+| 가용성 | {{가동률, 복구 시간}} | |
+| 성능 | {{응답 시간, 처리량}} | |
+| 보안 | {{인증 방식, 데이터 보호}} | |
+| 유지보수성 | {{평가}} | |
+
+## UI 요구사항 (해당 시)
+
+### UI 요구사항 매트릭스
+
+| 기능 | 화면 | 입력 항목 | 출력 항목 | 권한 | 우선순위 |
+|------|------|----------|----------|------|----------|
+| {{기능1}} | {{화면명}} | {{입력 필드}} | {{표시 정보}} | {{역할}} | 높음/중/낮 |
+
+### 화면 계층 구조
+
+```
+/
+├── {{인증 화면}}
+├── {{메인 화면}}
+│   ├── {{하위 화면1}}
+│   ├── {{하위 화면2}}
+│   └── {{하위 화면3}}
+└── {{기능별 화면}}
+    ├── list (목록)
+    ├── detail (상세)
+    └── edit (편집)
+```
+
+### 레이아웃 구성
+
+| 요소 | 설명 | 반응형 동작 |
+|------|------|-------------|
+| 고정 헤더 | {{네비게이션, 사용자 정보}} | {{모바일: 햄버거 메뉴}} |
+| 사이드바 | {{메인 메뉴}} | {{모바일: 드로어}} |
+| 메인 콘텐츠 | {{핵심 화면 영역}} | {{반응형 그리드}} |
+
+### 공통 컴포넌트
+
+| 컴포넌트 | 용도 | 주요 Props |
+|----------|------|-----------|
+| {{컴포넌트1}} | {{용도}} | {{Props}} |
+
+### 사용자 흐름
+
+{{핵심 사용자 여정 — 화면 전환 시나리오}}
+
+### 프로토타입 품질 기준 (80%)
+
+| 항목 | 기준 |
+|------|------|
+| 핵심 기능 | 동작 확인 가능 |
+| 시각적 완성도 | 실제 수준에 근접 |
+| 반응형 | 모바일/데스크톱 대응 |
+| 데이터 | 모의 데이터로 동작 |
+| 에러 처리 | 주요 케이스만 대응 |
+
+## 파일 소유권 힌트
+
+Agent Team 병렬 구현용:
+- **Backend**: {{예상 BE 파일/디렉토리}}
+- **Frontend**: {{예상 FE 파일/디렉토리}}
+- **Database**: {{스키마, 마이그레이션}}
+- **공유**: {{Contract, 공통 타입}}
+
+## 제약 사항
+
+### 비즈니스 제약
+- {{예산, 일정, 릴리스 마감일, 법규}}
+
+### 기술적 제약
+- {{언어, 프레임워크, 환경, 기존 시스템 연계}}
+
+## 의존성
+- 선행 Spec: {{해당 시, 그 외 "없음"}}
+- 관련 ADR: {{해당 시}}
+- 관련 Contract: .vibecmmi/contracts/{{파일명}}
+
+## 향후 확장 계획
+- {{이번 범위 이후 단계적으로 추가할 기능}}
+
+## 관련 Issue
+- #{{이슈 번호}}: {{이슈 제목}}
 
 ---
 
-> Author: vibecmmi-spec-writer | Approved by: {{approver}} | Date: {{date}}
+> 작성자: vibecmmi-spec-writer | 승인자: {{승인자}} | 날짜: {{날짜}}

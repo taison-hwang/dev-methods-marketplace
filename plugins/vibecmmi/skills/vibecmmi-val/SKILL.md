@@ -3,96 +3,104 @@ name: vibecmmi-val
 description: >
   구현이 원래 요구사항과 일치하는지 검증합니다. 수용 기준 충족 여부, 스코프 크리프(불필요한 추가 기능) 탐지,
   원래 의도와의 정합성을 확인하는 Validation Check ("올바른 것을 만들었는가?") 절차입니다.
-  Use this whenever you need to verify implementation matches the original requirements — checking
-  acceptance criteria, detecting AI-generated scope creep, confirming what was built matches what
-  was requested. Triggers for: "요구사항대로 됐는지 확인", "스펙 대비 검증", "수용 기준 체크",
+  구현이 원래 요구사항과 일치하는지 확인해야 할 때 사용합니다 — 수용 기준 확인, AI가 생성한
+  스코프 크리프 탐지, 만들어진 것이 요청한 것과 일치하는지 확인합니다.
+  트리거: "요구사항대로 됐는지 확인", "스펙 대비 검증", "수용 기준 체크",
   "스코프 크리프 확인", "원래 요청한 대로 만들어졌는지", "validate against spec",
-  "check requirements", "did we build the right thing", or any intent-alignment verification.
+  "check requirements", "did we build the right thing", 또는 모든 의도 정합성 검증.
 ---
 
 # VibeCMMI Validation Check (VAL)
 
-"Did we build the right thing?" — Verify the implementation matches what was requested.
+"올바른 것을 만들었는가?" — 구현이 요청한 것과 일치하는지 검증합니다.
 
 > **Document I/O Rules**: 모든 문서 읽기/쓰기는 `../../references/document-io-rules.md`의 공통 규칙을 따른다.
 > 핵심: Spec은 디렉토리의 index.md부터 읽기, 기존 보고서는 갱신(UPDATE), 쓰기 후 검증.
 
-## Step 1: Load the Spec
+## 1단계: Spec 로드
 
 Spec은 디렉토리 구조이므로, index.md부터 읽는다:
 
 1. **`.vibecmmi/docs/specs/SPEC-{NNN}/index.md`를 먼저 읽는다** — Spec 구조 파악
 2. **`spec.md`를 읽는다** — Acceptance Criteria 추출
-3. Note the **original purpose** and **scope boundaries**
+3. **원래 목적**과 **스코프 경계**를 기록한다
 
 Spec 번호가 불분명하면: `.vibecmmi/docs/specs/index.md`를 읽어 전체 Spec 목록 확인.
 정식 Spec이 없으면: 사용자에게 기대 동작을 확인한 후 그것을 검증 기준으로 사용.
 
-## Step 2: Acceptance Criteria Cross-Check
+## 2단계: 수용 기준 교차 검증
 
-For each AC in the spec:
+### Story 단위 검증 모드
 
-1. **Find the corresponding test** — search `tests/`, `__tests__/`, or test directories
-2. **If no test exists** — write one based on the AC's Given-When-Then definition
-3. **Run the test** — execute and record the result
-4. **Record evidence** — pass/fail with output details
+Story Pipeline에서 호출될 때, **전체 Spec의 AC가 아니라 해당 Story에 매핑된 AC만** 검증한다.
+tasks.md의 Story→AC 매핑을 참조하여 검증 범위를 결정한다.
 
-## Step 3: Scope Creep Detection
+### AC별 검증 절차
 
-AI-generated code tends to add "helpful" features nobody asked for. This step catches that.
+범위 내 각 AC에 대해:
 
-Scan the implementation for things **NOT in the spec**:
-- API endpoints not described in the spec
-- UI elements not requested (extra buttons, pages, modals, settings)
-- Configuration options nobody asked for
-- Unnecessary abstraction layers (base classes, factories, or adapters wrapping a single implementation)
-- Unrequested error handling extensions
-- Extra database tables or columns beyond the spec
+1. **해당 테스트 찾기** — `tests/`, `__tests__/` 또는 테스트 디렉토리 검색
+2. **테스트가 없는 경우** — AC의 Given-When-Then 정의에 기반하여 테스트 작성
+3. **테스트 실행** — **반드시 Bash 도구로 실제 실행** (실행 없이 PASS 판정 금지)
+4. **근거 기록** — 실행 명령어, stdout/stderr, pass/fail 및 출력 상세 내용
+5. **실패 시** — Developer 에이전트에 구체적 실패 정보 전달하여 수정 요청
 
-How to find them: compare `git diff` or recent commits against the spec requirements.
+## 3단계: 스코프 크리프 탐지
 
-## Step 4: Original Intent Comparison
+AI가 생성한 코드는 아무도 요청하지 않은 "도움이 될 만한" 기능을 추가하는 경향이 있다. 이 단계에서 그것을 찾아낸다.
 
-1. Check `.vibecmmi/docs/traceability.md` for linked GitHub Issues
-2. Read the original issue descriptions
-3. Compare the issue's stated purpose against what was actually implemented
-4. Confirm every requested item is present — nothing was dropped
+구현에서 **Spec에 없는** 항목을 스캔한다:
+- Spec에 기술되지 않은 API 엔드포인트
+- 요청하지 않은 UI 요소 (추가 버튼, 페이지, 모달, 설정)
+- 아무도 요청하지 않은 설정 옵션
+- 불필요한 추상화 계층 (단일 구현을 감싸는 기본 클래스, 팩토리, 어댑터)
+- 요청하지 않은 오류 처리 확장
+- Spec 범위를 벗어나는 추가 데이터베이스 테이블이나 컬럼
 
-## Step 5: Generate VAL Report
+찾는 방법: `git diff` 또는 최근 커밋을 Spec 요구사항과 비교한다.
 
-Create `.vibecmmi/docs/val-report-SPEC-{NNN}.md`:
+## 4단계: 원래 의도 비교
+
+1. `.vibecmmi/docs/traceability.md`에서 연결된 Issue 확인 (GitHub/GitLab)
+2. 원래 이슈 설명 읽기
+3. 이슈에 명시된 목적과 실제 구현된 내용 비교
+4. 요청된 모든 항목이 존재하는지 확인 — 누락된 것이 없는지
+
+## 5단계: VAL 보고서 생성
+
+`.vibecmmi/docs/val-report-SPEC-{NNN}.md` 생성:
 
 ```markdown
-# VAL Report — SPEC-{NNN}
+# VAL 보고서 — SPEC-{NNN}
 
-Date: {YYYY-MM-DD}
+날짜: {YYYY-MM-DD}
 
-## Acceptance Criteria
+## 수용 기준
 
-| AC | Description | Test File | Result |
-|----|-------------|-----------|--------|
-| AC-1 | {description} | {test path} | ✅/❌ |
-| AC-2 | {description} | {test path} | ✅/❌ |
+| AC | 설명 | 테스트 파일 | 결과 |
+|----|------|-------------|------|
+| AC-1 | {설명} | {테스트 경로} | ✅/❌ |
+| AC-2 | {설명} | {테스트 경로} | ✅/❌ |
 
-## Scope Creep
+## 스코프 크리프
 
-| # | Item | Location | Verdict | Reason |
-|---|------|----------|---------|--------|
-| 1 | {unrequested addition} | {file:line} | Keep/Remove/Discuss | {justification} |
+| # | 항목 | 위치 | 판정 | 사유 |
+|---|------|------|------|------|
+| 1 | {요청하지 않은 추가 항목} | {파일:라인} | 유지/제거/논의 | {근거} |
 
-## Intent Alignment
-{Does the implementation fully satisfy the original request? Any gaps or mismatches?}
+## 의도 정합성
+{구현이 원래 요청을 완전히 충족하는가? 차이나 불일치가 있는가?}
 
-**VAL Verdict: ✅ PASS / ❌ FAIL**
+**VAL 판정: ✅ PASS / ❌ FAIL**
 ```
 
-## Scope Creep Verdicts
+## 스코프 크리프 판정
 
-- **Keep** — reasonable additions that improve safety or usability (input validation, error boundaries, accessibility)
-- **Remove** — unrelated features, unnecessary UI, configuration nobody needs. Delete the code.
-- **Discuss** — potentially useful but wasn't in the spec. Flag to the user and let them decide.
+- **유지** — 안전성이나 사용성을 향상시키는 합리적인 추가 (입력 검증, 오류 경계, 접근성)
+- **제거** — 관련 없는 기능, 불필요한 UI, 아무도 필요 없는 설정. 코드를 삭제한다.
+- **논의** — 잠재적으로 유용하지만 Spec에 없었음. 사용자에게 표시하고 결정하게 한다.
 
-## Step 6: Post-Write Verification
+## 6단계: 작성 후 검증
 
 ```bash
 ls .vibecmmi/docs/val-report-SPEC-{NNN}.md
@@ -101,8 +109,16 @@ ls .vibecmmi/docs/val-report-SPEC-{NNN}.md
 
 기존 보고서가 있었으면 Read → Edit으로 갱신했는지 확인.
 
-## Next Steps
+## 7단계: 테스트 실행 필수 규칙
 
-- VAL passed (and VER also passed) → ready for **Baseline Gate** (vibecmmi-baseline skill)
-- VAL failed → fix the gaps, remove scope creep items marked "Remove", re-run VAL
-- Haven't run VER yet → run **VER** (vibecmmi-ver skill) first for technical verification
+- **모든 AC 테스트를 Bash 도구로 실제 실행**한다
+- 테스트 실행 결과(명령어, 출력, pass/fail)를 VAL Report에 포함한다
+- 테스트가 없는 AC는 PASS로 판정하지 않는다 — 테스트를 먼저 작성하고 실행
+- 실패한 AC에 대해: Developer 에이전트에 수정 요청 → 수정 후 재실행 (최대 5회)
+- 5회 실패 시 사용자에게 보고
+
+## 다음 단계
+
+- VAL 통과 (및 VER도 통과) → **Baseline Gate** 준비 완료 (vibecmmi-baseline 스킬)
+- VAL 실패 → 차이를 수정하고, "제거"로 표시된 스코프 크리프 항목을 삭제한 후 VAL 재실행
+- VER 미실행 → **VER** (vibecmmi-ver 스킬)을 먼저 실행하여 기술 검증 수행

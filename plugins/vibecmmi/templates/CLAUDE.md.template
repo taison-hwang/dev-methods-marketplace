@@ -1,57 +1,91 @@
-# Project: {{PROJECT_NAME}}
+# 프로젝트: {{PROJECT_NAME}}
 
-## Project Overview
+## 프로젝트 개요
+
 {{PROJECT_DESCRIPTION}}
 
 ---
 
-## VibeCMMI Methodology (v1.1)
+## VibeCMMI 방법론 (v1.2)
 
-This project follows the VibeCMMI methodology.
-All methodology files are stored under the `.vibecmmi/` directory.
+이 프로젝트는 VibeCMMI 방법론을 따릅니다.
+모든 방법론 파일은 `.vibecmmi/` 디렉토리에 저장됩니다.
 
-### Core Rules
-1. Every code change must be linked to a GitHub Issue
-2. `.vibecmmi/contracts/` files can only be modified by the Architect agent (Hook-enforced)
-3. Commit format: `[vibe] intent summary | spec: SPEC-NNN | issue: #N`
-4. Baseline Gate checklist must pass before every deployment
-5. VER (technical verification) and VAL (intent validation) run as separate Subagents
+### 문서 언어
 
-### File Ownership Rules (for Agent Team parallel implementation)
-Teammates may only modify their owned directories.
-See `.vibecmmi/docs/file-ownership.md` for detailed ownership.
+- 기본: 한국어 (`.vibecmmi/SCOPE.md`의 `문서 언어` 필드로 변경 가능)
 
-Default ownership:
+### 핵심 규칙
+
+1. 모든 코드 변경은 Spec과 Story/Task에 연결되어야 함
+2. `.vibecmmi/contracts/` 파일은 Architect 에이전트만 수정 가능 (Hook 강제)
+3. 커밋 형식: `[vibe] 요약 | spec: SPEC-NNN | story: S{X.Y} | task: T{X.Y.Z}`
+4. 배포 전 Baseline Gate 체크리스트 통과 필수
+5. TDD 필수: 테스트를 먼저 작성하고, 실제 실행하여 통과를 확인한 후 커밋
+6. Phase 3/4/5는 Story 단위 파이프라인으로 동시 실행 (순차 아님)
+7. E2E 테스트는 실제 인프라에 연결된 상태에서 QA Agent가 최종 검증
+
+### 파일 소유권 규칙 (Agent Team 병렬 구현용)
+
+팀원은 자신의 소유 디렉토리만 수정 가능.
+상세: `.vibecmmi/docs/file-ownership.md` 참조.
+
+기본 소유권:
+
 - backend: `src/api/**`, `src/services/**`, `src/db/**`
 - frontend: `src/components/**`, `src/pages/**`, `src/hooks/**`, `src/styles/**`
 - tester: `tests/**`, `__tests__/**`
-- shared (read-only): `.vibecmmi/contracts/**`, `.vibecmmi/CONVENTIONS.md`, `.vibecmmi/docs/**`
+- shared (읽기 전용): `.vibecmmi/contracts/**`, `.vibecmmi/CONVENTIONS.md`, `.vibecmmi/docs/**`
 
-### Reference Documents
-- `.vibecmmi/SCOPE.md` — Project scope
-- `.vibecmmi/CONVENTIONS.md` — Coding standards
-- `.vibecmmi/docs/architecture.md` — System architecture
-- `.vibecmmi/docs/file-ownership.md` — File ownership map
-- `.vibecmmi/docs/traceability.md` — Traceability matrix
-- `.vibecmmi/contracts/` — Interface contracts (⚠️ Architect only)
+### 참조 문서
 
-### VibeCMMI Agents
-- `vibecmmi-planner` — Full SDLC orchestration
-- `vibecmmi-spec-writer` — Requirements & spec authoring
-- `vibecmmi-architect` — Architecture design & contract definition
-- `vibecmmi-developer` — Contract-compliant implementation
-- `vibecmmi-tester` — Verification (VER) & Validation (VAL)
-- `vibecmmi-security-auditor` — Security audit (read-only)
-- `vibecmmi-reviewer` — Code review & root cause analysis
-- `vibecmmi-metrics` — Metrics collection
-- `vibecmmi-deployer` — Deployment management
+- `.vibecmmi/SCOPE.md` — 프로젝트 범위 및 문서 언어 설정
+- `.vibecmmi/CONVENTIONS.md` — 코딩 표준
+- `.vibecmmi/docs/architecture.md` — 시스템 아키텍처
+- `.vibecmmi/docs/file-ownership.md` — 파일 소유권 맵
+- `.vibecmmi/docs/infra.md` — 테스트 인프라 구성
+- `.vibecmmi/docs/traceability/` — 추적성 매트릭스
+- `.vibecmmi/contracts/` — 인터페이스 계약 (Architect만 수정)
 
-### Slash Commands
-- `/vibecmmi-init` — Initialize project
-- `/vibecmmi-status` — Comprehensive project status report
-- `/vibecmmi-implement SPEC-NNN` — Run hybrid implementation workflow
+### VibeCMMI 에이전트 (10개)
 
-### Tech Stack
+| 에이전트 | 역할 | 모델 | 병렬 실행 |
+|----------|------|------|-----------|
+| planner | Pipeline 오케스트레이션 + 감독 | opus | 상시 (감독자) |
+| spec-writer | 요구사항, 스펙, 계층적 WBS | sonnet | Phase 2 |
+| architect | Contract, ADR, 소유권 | opus | Stage 1 (3개 병렬) |
+| developer | TDD 구현 (BE/FE/DB) | sonnet | Stage 2 (최대 3명 병렬) |
+| tester | VER + VAL | sonnet | Stage 3 (VER/VAL 분리 병렬) |
+| qa | E2E 테스트 (실제 인프라) | sonnet | Stage 4+5 (Trace와 병렬) |
+| security-auditor | 보안 감사 (읽기 전용) | sonnet | Stage 3 (4개 병렬) |
+| reviewer | 코드 리뷰, CAR | opus | Stage 3 (4개 병렬) |
+| metrics | 메트릭 수집 | haiku | 백그라운드 (Story마다) |
+| deployer | 배포, Baseline Gate | sonnet | Phase 4 |
+
+### 슬래시 명령어
+
+- `/vibecmmi-init` — 프로젝트 초기화
+- `/vibecmmi-status` — 프로젝트 상태 보고서
+- `/vibecmmi-implement SPEC-NNN` — Story Pipeline 실행 (병렬 최적화)
+
+### 워크플로우 Phase + Stage별 병렬 배치
+
+```
+Phase 1:   INIT     — 프로젝트 초기화
+Phase 2:   SPECIFY  — 요구사항 → 계층적 WBS (Epic/Story/Task/Sub-task)
+Phase 2.5: INFRA    — 테스트 인프라 준비 (DB, 캐시, 스토리지)
+Phase 3:   PIPELINE — 5-Stage Story Pipeline (에이전트 병렬 최적화)
+             Stage 1: Design    — architect x4 (상세설계→contract/adr/ownership)
+             Stage 2: Implement — developer x3 병렬 (BE/FE/DB) + tmux
+             Stage 3: Verify    — tester[ver] + tester[val] + security + reviewer 4개 동시
+             Stage 4+5: QA+Trace — qa + trace 병렬
+             + metrics 백그라운드 수집 (Story마다)
+           → 모든 Story 완료 후 전체 통합 검증
+Phase 4:   RELEASE  — 배포 준비
+```
+
+### 기술 스택
+
 - Frontend: {{FE_STACK}}
 - Backend: {{BE_STACK}}
 - Database: {{DB_STACK}}

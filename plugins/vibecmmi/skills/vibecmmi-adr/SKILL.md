@@ -2,113 +2,297 @@
 name: vibecmmi-adr
 description: >
   기술 의사결정을 ADR(Architecture Decision Record)로 기록합니다.
-  Use this whenever a technical decision needs to be documented — choosing a library or framework,
-  changing architecture patterns, selecting a database, making API design choices, security decisions,
-  or any "we chose X over Y because..." moment. Also triggers for: "기술 결정 기록해줘",
-  "왜 이걸 선택했지?", "ADR 작성", "기술 스택 변경 기록", "대안 비교",
-  "document a decision", "record why we chose", or discussions about technology trade-offs.
+  아키텍처 드라이버 식별부터 시작하여 충분한 정보 수집 후 포괄적인 ADR을 작성합니다.
+  생성형 AI 애플리케이션 특유의 고려사항(모델 선정, 추론 성능, RAG, 책임 있는 AI)도 포함합니다.
+  트리거: "기술 결정 기록해줘", "왜 이걸 선택했지?", "ADR 작성", "기술 스택 변경 기록",
+  "대안 비교", "아키텍처 결정", "record why we chose", 또는 기술 트레이드오프에 대한 논의.
 ---
 
-# Write an Architecture Decision Record (ADR)
+# Architecture Decision Record (ADR) 작성
 
-Record a technical decision so the team (and future you) understands what was chosen, why, and what the trade-offs are.
+팀(그리고 미래의 나)이 무엇을 선택했는지, 왜 선택했는지, 트레이드오프가 무엇인지 이해할 수 있도록 기술 결정을 기록한다.
 
 > **Document I/O Rules**: 모든 문서 읽기/쓰기는 `../../references/document-io-rules.md`의 공통 규칙을 따른다.
 > 핵심: adr/ 디렉토리에 index.md 필수, 기존 파일은 갱신(UPDATE), 쓰기 후 검증.
 
-## When to Write an ADR
+## ADR 작성 시점
 
-- Adopting a new library or framework
-- Changing an architecture pattern
-- Selecting a database or infrastructure
-- Making API design decisions
-- Security-related choices
-- Changing `.vibecmmi/contracts/`
+- 새로운 라이브러리 또는 프레임워크 도입 시
+- 아키텍처 패턴 변경 시
+- 데이터베이스 또는 인프라 선택 시
+- API 설계 결정 시
+- 보안 관련 선택 시
+- AI 모델 선택/변경 시
+- `.vibecmmi/contracts/` 변경 시
 
-## Step 1: Understand the Decision
+---
 
-Determine what decision needs to be recorded. If the user hasn't stated it clearly, ask:
-- What problem are you solving?
-- What options did you consider?
-- Why did you choose this one?
+## 1단계: 아키텍처 드라이버 식별 (정보 수집)
 
-## Step 2: Find the Next ADR Number
+**모호한 요구사항 상태에서 ADR을 작성하면 실패할 위험이 있다.**
+충분한 정보가 수집될 때까지 ADR 작성을 시작하지 않는다.
+
+사용자에게 다음 카테고리별로 질문하여 정보를 수집한다.
+
+### 1a. 제약 사항
+
+#### 비즈니스 제약
+
+- 프로젝트 예산, 일정
+- 릴리스 마감일
+- 운영 후 유지보수 비용
+- 법규 대응을 위한 릴리스 필요성
+- 업계 표준 준수 기한
+
+#### 기술적 제약
+
+- 사용할 프로그래밍 언어
+- 사용 가능한 라이브러리/프레임워크
+- 환경 (클라우드 / 온프레미스)
+- 기존 시스템과의 연계 요구사항
+
+### 1b. 품질 특성 (정량적 목표값 수집)
+
+| 품질 특성 | 수집할 정보 |
+|-----------|-------------|
+| 가용성(신뢰성) | 가동률, 장애 복구 시간 |
+| 성능 | 응답 시간, 처리량 |
+| 보안 | 인증 방식, 데이터 보호 요구사항 |
+| 유지보수성 | 시스템의 추가 개발 난이도 |
+| 이식성 | 다른 환경으로의 이전 용이성 |
+| 법규/표준 준수 | 규정 준수 요구사항 |
+| 분산 시스템 | 실시간성, 지연 요구사항 |
+| 환경 요구사항 | 동작 환경 조건 |
+
+### 1c. 아키텍처에 영향을 주는 기능 요구사항
+
+- 애플리케이션의 주요 기능
+- 아키텍처에 영향을 미치는 특수한 기능 요구사항
+- 향후 기능 확장 계획
+
+### 1d. 기타 영향 요소
+
+- 개발 팀의 기술 수준
+- 운영 팀의 체제
+- 이해관계자의 요구
+
+### 1e. 생성형 AI 관련 요구사항 (해당 시)
+
+AI 관련 결정인 경우 추가로 수집한다:
+
+#### AI 모델 관련
+
+- 사용할 AI 모델 (OpenAI, Anthropic, Gemini, 오픈소스 모델 등)
+- 필요한 기능 (텍스트 생성, 이미지 생성, 음성 인식 등)
+- 추론 파라미터 요구사항 (Temperature, 토큰 수 등)
+- 파인튜닝의 필요성
+- RAG(Retrieval-Augmented Generation) 필요 여부
+
+#### 데이터 관리
+
+- 학습 데이터 소스
+- 데이터 저장 요구사항
+- 데이터 프라이버시 및 규제 준수 요구사항
+- 데이터 처리 파이프라인
+
+#### AI 고유의 비기능 요구사항
+
+- 추론 속도
+- AI 출력의 품질 평가 기준
+- 편향 방지 대책
+- 설명 가능성 요구사항
+
+---
+
+## 2단계: 아키텍처 선정 프로세스
+
+정보가 충분히 수집되면, 아키텍처를 선정한다:
+
+### 2a. 아키텍처 패턴 검토
+
+결정의 성격에 따라 적절한 패턴을 검토한다:
+
+- 모놀리식 아키텍처
+- 분산 아키텍처 (서비스 기반, 마이크로서비스)
+- 이벤트 기반 아키텍처
+- 파이프라인/스트리밍 아키텍처
+- 하이브리드 패턴
+
+### 2b. 비교 평가 매트릭스 작성
+
+| 평가 항목 | 대안 1 | 대안 2 | 대안 3 |
+|-----------|--------|--------|--------|
+| 시간 효율성 | | | |
+| 분석 가능성 (로그) | | | |
+| 분석 가능성 (성능) | | | |
+| 개발 팀 기술 적합성 | | | |
+| 개발 공수 | | | |
+| AI 고유 요구사항 대응성 | | | |
+| 비용 | | | |
+| 장기 유지보수성 | | | |
+
+각 항목을 ◎(매우 적합) / ○(적합) / △(보통) / ×(부적합)으로 평가한다.
+
+### 2c. 결정 및 문서화
+
+평가 결과를 종합하여 최적 아키텍처를 결정하고 ADR로 문서화한다.
+
+---
+
+## 3단계: 다음 ADR 번호 확인
 
 ```bash
 ls .vibecmmi/docs/adr/ADR-*.md 2>/dev/null | sort -t'-' -k2 -n | tail -1
 ```
 
-Increment from the highest number. If none exist, start at ADR-002 (ADR-001 is typically the tech stack selection from project init).
+가장 높은 번호에서 증가. 기존 ADR이 없으면 ADR-002부터 시작 (ADR-001은 보통 프로젝트 초기화 시 기술 스택 선택).
 
-## Step 3: Write the ADR
+---
 
-Create `.vibecmmi/docs/adr/ADR-{NNN}-{slug}.md` with this structure:
+## 4단계: ADR 작성
+
+`.vibecmmi/docs/adr/ADR-{NNN}-{slug}.md`를 다음 구조로 생성한다:
 
 ```markdown
-# ADR-{NNN}: {Decision Title}
+# ADR-{NNN}: {간결한 결정 내용 설명}
 
-## Status
-Proposed
-<!-- Proposed | Accepted | Deprecated | Superseded by ADR-XXX -->
+## 상태
+제안
+<!-- 제안 | 승인 | 거부 | 폐지 | ADR-XXX로 대체 -->
 
-## Context
-{What's the situation? What problem needs solving? What constraints exist?
-Include relevant technical details and business context.}
+## 배경
+- 결정이 필요한 배경
+- 현재의 과제
+- 아키텍처 드라이버 개요 (제약, 품질 특성, 기능 요구사항)
 
-## Alternatives Considered
+## 결정 내용
+- 선택한 아키텍처 패턴
+- 주요 구성 요소
+- 인프라
+- 데이터 흐름
 
-### Alternative 1: {Name}
-- **Description**: {what is it}
-- **Pros**: {advantages}
-- **Cons**: {disadvantages}
-- **Cost/Complexity**: {assessment}
+## 선정 이유
+- 비교 평가 매트릭스 결과
+- 선정 이유 상세 설명 (벤치마크, 팀 경험, 생태계 성숙도 등 구체적 근거)
 
-### Alternative 2: {Name}
-- **Description**: {what is it}
-- **Pros**: {advantages}
-- **Cons**: {disadvantages}
-- **Cost/Complexity**: {assessment}
+## 영향
+- 이 결정이 미치는 영향
+- 개발 프로세스에 미치는 영향
+- 운영에 미치는 영향
+- 향후 확장성에 미치는 영향
 
-## Decision
-**{Chosen alternative}** adopted.
-Rationale: {specific reasons — include benchmarks, team experience, ecosystem maturity,
-or other concrete evidence. "Better" or "more popular" is not enough.}
+## 비기능 요구사항 대응
+- 가용성 대응
+- 성능 대응
+- 보안 대응
+- 기타 중요한 비기능 요건 대응
 
-## Consequences
+## 검토한 대안
 
-### Positive
-- {expected benefits}
+### 대안 1: {이름}
+- **설명**: {설명}
+- **장점**: {장점}
+- **단점**: {단점}
+- **비용/복잡도**: {평가}
+- **선택하지 않은 이유**: {구체적 이유}
 
-### Negative / Trade-offs
-- {accepted downsides — be honest, every choice has trade-offs}
+### 대안 2: {이름}
+- **설명**: {설명}
+- **장점**: {장점}
+- **단점**: {단점}
+- **비용/복잡도**: {평가}
+- **선택하지 않은 이유**: {구체적 이유}
 
-### Follow-up Actions
-- {what needs to happen as a result of this decision}
+## 기술 스택
+- 채택하는 언어/프레임워크
+- 미들웨어
+- 인프라 구성
+- CI/CD 환경
+
+## 주요 구성 요소 세부 사항
+- 각 구성 요소의 책임
+- 구성 요소 간의 인터페이스
+- 데이터 모델
+
+## 구현 방침
+- 개발 환경
+- 테스트 전략
+- 배포 전략
+
+## 위험과 대책
+
+| 위험 | 가능성 | 영향도 | 대응책 |
+|------|--------|--------|--------|
+| {식별된 위험} | 높/중/낮 | 높/중/낮 | {대응책} |
+
+## 결과
+
+### 긍정적 결과
+- {예상되는 이점}
+
+### 부정적 결과 / 트레이드오프
+- {수용한 단점}
+
+### 후속 조치
+- {이 결정의 결과로 수행해야 할 작업}
+
+## 비고
+향후 고려사항 및 유의점
+
+## 관련 문서
+- Spec: SPEC-{NNN}
+- Issue: #{N}
+- Contract: .vibecmmi/contracts/{파일명}
 ```
 
-## Rules for Good ADRs
+---
 
-These rules exist because biased or vague ADRs are worse than no ADR at all — they give false confidence in poorly-examined decisions.
+## 좋은 ADR을 위한 규칙
 
-- **Minimum 2 alternatives** — there's always at least "do nothing" as an alternative
-- **Pros AND cons for every option** — prevents rubber-stamping a predetermined choice
-- **Specific rationale with evidence** — benchmarks, team expertise, ecosystem maturity, cost estimates
-- **Honest about negatives** — acknowledging trade-offs builds trust and helps future reviewers
-- **Update superseded ADRs** — if this replaces a previous decision, mark the old ADR as "Superseded by ADR-{NNN}"
+편향되거나 모호한 ADR은 ADR이 없는 것보다 더 나쁘다 — 제대로 검토되지 않은 결정에 거짓 확신을 준다.
 
-## Step 4: Update ADR Index
+### 정보 수집 규칙
+
+- **정보가 부족하면 구체적 질문으로 수집** — 모호한 상태에서 작성하지 않는다
+- **질문은 한 번에 하나의 관점** — 여러 관점을 한꺼번에 묻지 않는다
+- **사용자 답변에 따라 후속 질문 전개** — 심층 탐색한다
+- **선택지를 제시하여 답변을 용이하게** — "A vs B 중 어떤 쪽이 가까운가요?"
+- **기술 용어 사용 시 간결한 설명 추가** — 모든 이해관계자가 이해할 수 있도록
+- **정보 제공 거부 시 판단 존중 + 위험 설명** — 강요하지 않되 리스크는 알린다
+
+### 내용 규칙
+
+- **최소 2개 대안** — "아무것도 하지 않기"라는 대안은 항상 존재한다
+- **모든 선택지에 장점과 단점** — 미리 정해진 선택을 형식적으로 승인하는 것을 방지
+- **근거에 구체적 증거 포함** — 벤치마크, 팀 전문성, 생태계 성숙도, 비용 추정
+- **비교 평가 매트릭스 포함** — 정량적/정성적 비교를 시각화
+- **단점에 대해 솔직하게** — 트레이드오프를 인정하면 신뢰를 쌓고 미래 리뷰어에게 도움이 된다
+- **위험과 대책 명시** — 식별된 위험에 대한 대응책을 반드시 포함
+- **대체된 ADR 업데이트** — 이전 결정을 대체하면 이전 ADR을 "ADR-{NNN}으로 대체"로 표시
+
+### AI 관련 규칙
+
+- **AI 모델 선택/변경 시 반드시 ADR 작성** — 모델 변경은 아키텍처 전체에 영향
+- **추론 성능, 비용, 품질 트레이드오프 명시** — 모델별 벤치마크 비교 포함
+- **데이터 프라이버시, 편향 방지, 설명 가능성 고려** — 책임 있는 AI 사용
+- **단기 개발 효율과 장기 유지보수성의 균형** — AI 생태계는 빠르게 변하므로 이식성 중요
+
+---
+
+## 5단계: ADR 인덱스 갱신
 
 `.vibecmmi/docs/adr/index.md`를 **Read → Edit으로 갱신** (새 ADR 행 추가).
 파일이 없으면 Write로 새로 생성한다.
 
-## Step 5: Post-Write Verification
+## 6단계: 쓰기 후 검증
 
 ```bash
 ls .vibecmmi/docs/adr/ADR-{NNN}-*.md
 ```
+
 - 파일 존재 확인
 - index.md에 새 ADR이 등록되어 있는지 확인
 
-## Step 6: Update Traceability
+## 7단계: 추적성 갱신
 
-If this ADR relates to a specific spec, 해당 Spec의 추적성 파일(`.vibecmmi/docs/traceability/SPEC-{NNN}.md`)을 Read → Edit으로 갱신한다.
+이 ADR이 특정 Spec과 관련된 경우, 해당 Spec의 추적성 파일(`.vibecmmi/docs/traceability/SPEC-{NNN}.md`)을 Read → Edit으로 갱신한다.

@@ -1,57 +1,142 @@
-# ADR-{{NNN}}: {{Decision Title}}
+# ADR-{{번호}}: {{간결한 결정 내용 설명}}
 
 > VibeCMMI DAR (Decision Archaeology)
 
-## Status
-Proposed
-<!-- Proposed | Accepted | Deprecated | Superseded by ADR-XXX -->
+## 상태
 
-## Context
-{{Background and problem requiring this decision.}}
-{{Current system state, constraints, and requirements.}}
+제안
+<!-- 제안 | 승인 | 거부 | 폐지 | ADR-XXX로 대체 -->
 
-## Alternatives Considered
+## 배경
 
-### Alternative 1: {{Name}}
-- **Description**: {{Description}}
-- **Pros**: {{Pros}}
-- **Cons**: {{Cons}}
-- **Cost/Complexity**: {{Assessment}}
+- {{결정이 필요한 배경}}
+- {{현재의 과제}}
+- {{아키텍처 드라이버 개요}}
 
-### Alternative 2: {{Name}}
-- **Description**: {{Description}}
-- **Pros**: {{Pros}}
-- **Cons**: {{Cons}}
-- **Cost/Complexity**: {{Assessment}}
+### 제약 사항
 
-### Alternative 3: {{Name}} (if applicable)
-- **Description**: {{Description}}
-- **Pros**: {{Pros}}
-- **Cons**: {{Cons}}
-- **Cost/Complexity**: {{Assessment}}
+#### 비즈니스 제약
 
-## Decision
-**{{Chosen alternative}}** adopted.
+- {{예산, 일정, 마감일 등}}
 
-**Rationale:**
-{{Specific justification with quantitative data where available.}}
+#### 기술적 제약
 
-## Consequences
+- {{언어, 프레임워크, 환경, 기존 시스템 연계 등}}
 
-### Positive
-- {{Expected positive outcomes}}
+### 품질 특성 목표
 
-### Negative / Trade-offs
-- {{Accepted downsides or trade-offs}}
+| 품질 특성 | 목표값 |
+|-----------|--------|
+| 가용성 | {{가동률, 복구 시간}} |
+| 성능 | {{응답 시간, 처리량}} |
+| 보안 | {{인증 방식, 데이터 보호}} |
+| 유지보수성 | {{평가}} |
 
-### Follow-up Actions
-- {{Required next steps}}
+## 결정 내용
 
-## Related Documents
-- Spec: SPEC-{{NNN}}
-- Issue: #{{N}}
-- Contract: .vibecmmi/contracts/{{filename}}
+- **선택한 아키텍처**: {{아키텍처 패턴}}
+- **주요 구성 요소**: {{구성 요소}}
+- **인프라**: {{인프라 구성}}
+- **데이터 흐름**: {{데이터 흐름 설명}}
+
+## 선정 이유
+
+### 비교 평가 매트릭스
+
+| 평가 항목 | {{대안 1}} | {{대안 2}} | {{대안 3}} |
+|-----------|-----------|-----------|-----------|
+| 시간 효율성 | | | |
+| 분석 가능성 | | | |
+| 팀 기술 적합성 | | | |
+| 개발 공수 | | | |
+| 비용 | | | |
+| 장기 유지보수성 | | | |
+
+### 상세 설명
+
+{{벤치마크, 팀 경험, 생태계 성숙도 등 구체적 근거}}
+
+## 영향
+
+- **개발 프로세스**: {{개발에 미치는 영향}}
+- **운영**: {{운영에 미치는 영향}}
+- **확장성**: {{향후 확장에 미치는 영향}}
+
+## 비기능 요구사항 대응
+
+- **가용성**: {{대응 방법}}
+- **성능**: {{대응 방법}}
+- **보안**: {{대응 방법}}
+
+## 검토한 대안
+
+### 대안 1: {{이름}}
+
+- **설명**: {{설명}}
+- **장점**: {{장점}}
+- **단점**: {{단점}}
+- **비용/복잡도**: {{평가}}
+- **선택하지 않은 이유**: {{구체적 이유}}
+
+### 대안 2: {{이름}}
+
+- **설명**: {{설명}}
+- **장점**: {{장점}}
+- **단점**: {{단점}}
+- **비용/복잡도**: {{평가}}
+- **선택하지 않은 이유**: {{구체적 이유}}
+
+## 기술 스택
+
+- **언어/프레임워크**: {{채택 기술}}
+- **미들웨어**: {{미들웨어}}
+- **인프라**: {{인프라 구성}}
+- **CI/CD**: {{CI/CD 환경}}
+
+## 주요 구성 요소 세부 사항
+
+| 구성 요소 | 책임 | 인터페이스 |
+|-----------|------|-----------|
+| {{구성 요소 1}} | {{책임}} | {{인터페이스}} |
+| {{구성 요소 2}} | {{책임}} | {{인터페이스}} |
+
+## 구현 방침
+
+- **개발 환경**: {{개발 환경}}
+- **테스트 전략**: {{테스트 전략}}
+- **배포 전략**: {{배포 전략}}
+
+## 위험과 대책
+
+| 위험 | 가능성 | 영향도 | 대응책 |
+|------|--------|--------|--------|
+| {{위험 1}} | 높/중/낮 | 높/중/낮 | {{대응책}} |
+| {{위험 2}} | 높/중/낮 | 높/중/낮 | {{대응책}} |
+
+## 결과
+
+### 긍정적 결과
+
+- {{예상되는 이점}}
+
+### 부정적 결과 / 트레이드오프
+
+- {{수용한 단점}}
+
+### 후속 조치
+
+- {{이 결정의 결과로 수행해야 할 작업}}
+
+## 비고
+
+{{향후 고려사항 및 유의점}}
+
+## 관련 문서
+
+- Spec: SPEC-{{번호}}
+- Issue: #{{번호}}
+- Contract: .vibecmmi/contracts/{{파일명}}
 
 ---
 
-> Author: vibecmmi-architect | Approved by: {{approver}} | Date: {{date}}
+> 작성자: vibecmmi-architect | 승인자: {{승인자}} | 날짜: {{날짜}}

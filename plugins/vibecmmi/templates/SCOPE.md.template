@@ -21,7 +21,13 @@
 - {{SUCCESS_CRITERIA_1}}
 - {{SUCCESS_CRITERIA_2}}
 
+## 문서 언어
+
+- **기본**: 한국어
+- 변경 시 이 필드를 원하는 언어로 수정 (예: English, 日本語, 中文)
+
 ## VibeCMMI Target Level
+
 - **Level 2** (default): Traceability, contracts, baseline management
 - **Level 3** (goal): Quantitative metrics, automated quality gates, CAR
 

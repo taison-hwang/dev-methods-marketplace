@@ -249,35 +249,56 @@ reviewer          ──┘
 #### Step E: Stage 4+5 — QA (E2E) + Trace (추적성)
 
 > **이 Step은 건너뛸 수 없다. QA와 Trace를 실행하지 않으면 Story는 미완료이다.**
+> **E2E에서 mock 사용은 절대 금지. 실제 인프라(Docker)에 연결해야 한다.**
 > QA Agent: `../../agents/vibecmmi-qa.md` 참조
 > Trace: `../../skills/vibecmmi-trace/SKILL.md` 참조
 
+**qa[e2e]** 와 **trace**를 병렬 실행하되, QA는 반드시 다음 순서를 따른다:
+
+##### E2E 실행 순서 (QA Agent가 Bash로 실제 실행)
+
 ```
-qa[e2e]  ──┐ 병렬 실행
-trace    ──┘
+1단계: 인프라 구동 확인 (Bash 실행 필수)
+  → docker compose ps
+  → 모든 서비스 healthy 아니면: docker compose up -d → 재확인
+  → healthy 아니면 E2E 시작하지 않음
+
+2단계: 테스트 DB 초기화 + 시드 데이터 삽입 (Bash 실행 필수)
+  → DB 초기화: npx prisma migrate reset --force (또는 프로젝트 마이그레이션 도구)
+  → 마이그레이션: npx prisma migrate dev
+  → 시드 삽입: npx prisma db seed (또는 scripts/seed.ts)
+  → 시드 스크립트가 없으면 직접 생성
+
+3단계: 앱 서버 구동 (Bash 실행 필수)
+  → npm run dev & (백그라운드)
+  → 서버 ready 확인: curl -s http://localhost:3000/health
+
+4단계: E2E 테스트 실행 (Bash 실행 필수, mock 사용 금지)
+  → dotenv -e .env.test -- npx vitest run tests/e2e/
+  → 또는: npx playwright test
+  → 실제 DB 연결, 실제 API 호출, 실제 응답 검증
+
+5단계: 정리
+  → 앱 서버 종료: kill %1
 ```
 
-**qa[e2e] — E2E 테스트 (실제 인프라 연결 필수)**:
-1. 인프라 상태 확인: `docker compose ps` → 모든 서비스 healthy 확인
-2. E2E 테스트 작성/실행: 이 Story의 AC를 사용자 시나리오로 변환하여 **Bash로 실제 실행**
-3. 통합 E2E: 의존 Story가 있으면 연쇄 시나리오 실행
-4. 경계값/에러 시나리오: 빈 입력, 최대값, 인증 오류 등
-5. QA 보고서 작성
+**E2E 테스트 파일에 MSW, nock, vi.mock 등 모킹 코드가 있으면 제거한다.**
 
-**trace — 추적성 검증**:
+**trace — 추적성 검증** (QA와 병렬):
 1. 추적성 체인 검증: AC → Task → Code → Test → VER/VAL → QA
-2. 고아 항목 탐지: Issue 없는 코드, 테스트 없는 코드
-3. 추적성 파일 갱신
-4. 커버리지 % 산출
+2. 고아 항목 탐지
+3. 추적성 파일 갱신, 커버리지 % 산출
 
 QA 완료 후 Trace가 E2E 결과를 추적성에 반영한다.
 
 **Stage 4+5 완료 조건**:
-- [ ] E2E 테스트를 **실제로 실행**했는가? (실행 로그 확인)
+- [ ] `docker compose ps` 출력에서 모든 서비스 healthy 확인됨
+- [ ] 시드 데이터가 삽입되었는가? (빈 DB에서 E2E 실행 금지)
+- [ ] E2E 테스트를 **Bash로 실제 실행**했는가? (실행 출력 로그 존재)
+- [ ] E2E 테스트에 mock이 사용되지 않았는가?
 - [ ] E2E 테스트 전체 PASS인가?
 - [ ] QA 보고서가 생성되었는가?
-- [ ] 추적성 검증이 완료되었는가?
-- [ ] 추적성 커버리지가 기록되었는가?
+- [ ] 추적성 검증 완료, 커버리지 기록되었는가?
 
 **QA 실패 시**: Developer 수정 → Step C (Stage 2)부터 재실행 (최대 5회)
 **추적성 미달 시**: 누락 항목 자동 보완 → 보완 불가 시 기록 후 진행
@@ -301,10 +322,13 @@ Story S{X.Y} 완료 체크리스트:
   [Stage 3] □ VAL PASS (AC 전체 충족)
   [Stage 3] □ 보안 스캔 PASS
   [Stage 3] □ 코드 리뷰 PASS
-  [Stage 4] □ E2E 테스트 실행 및 PASS       ← 건너뛰기 금지
-  [Stage 4] □ QA 보고서 생성                 ← 건너뛰기 금지
-  [Stage 5] □ 추적성 검증 완료               ← 건너뛰기 금지
-  [Stage 5] □ 추적성 커버리지 기록            ← 건너뛰기 금지
+  [Stage 4] □ 인프라 healthy 확인 (docker compose ps)  ← 건너뛰기 금지
+  [Stage 4] □ 시드 데이터 삽입 완료                     ← 건너뛰기 금지
+  [Stage 4] □ E2E 테스트 Bash로 실제 실행 (mock 금지)   ← 건너뛰기 금지
+  [Stage 4] □ E2E 테스트 전체 PASS                      ← 건너뛰기 금지
+  [Stage 4] □ QA 보고서 생성                             ← 건너뛰기 금지
+  [Stage 5] □ 추적성 검증 완료                           ← 건너뛰기 금지
+  [Stage 5] □ 추적성 커버리지 기록                        ← 건너뛰기 금지
 ```
 
 **모든 항목 체크 → Story 완료 → 다음 Story로 진행**

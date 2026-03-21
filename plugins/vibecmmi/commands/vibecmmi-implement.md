@@ -97,23 +97,29 @@ tester[ver] + tester[val] + security-auditor + reviewer (4개 동시)
 #### Step E: Stage 4+5 — QA (E2E) + Trace
 
 > **이 Step은 건너뛸 수 없다. 실행하지 않으면 Story는 미완료이다.**
+> **E2E에서 mock 사용은 절대 금지. 실제 인프라(Docker)에 연결해야 한다.**
 
 ```
 qa[e2e] + trace (병렬 실행)
 ```
 
-**qa[e2e]** (실제 인프라 연결 필수):
-1. `docker compose ps` → 인프라 healthy 확인
-2. E2E 테스트 작성 및 **Bash로 실제 실행**
-3. 통합 E2E (의존 Story 연쇄)
-4. 경계값/에러 시나리오
-5. QA 보고서 생성
+**qa[e2e]** — Bash로 순서대로 실제 실행:
 
-**trace**:
-1. 추적성 체인 검증 (AC→Task→Code→Test→VER/VAL→QA)
-2. 고아 항목 탐지 + 파일 갱신 + 커버리지 산출
+1. `docker compose ps` → 인프라 healthy 확인 (unhealthy면 `docker compose up -d`)
+2. DB 초기화 + 시드 데이터 삽입 (`npx prisma migrate reset --force` → `npx prisma db seed`)
+3. 앱 서버 구동 (`npm run dev &` → health 확인)
+4. E2E 테스트 **Bash로 실제 실행** — mock 금지, 실제 DB/API 연결
+5. 정리 (서버 종료) + QA 보고서 생성
 
-**완료 조건**: E2E 전체 PASS + QA 보고서 생성 + 추적성 검증 완료
+**trace**: 추적성 체인 검증 + 고아 탐지 + 갱신 + 커버리지 산출
+
+**완료 조건**:
+
+- [ ] 인프라 healthy 확인됨
+- [ ] 시드 데이터 삽입 완료 (빈 DB 금지)
+- [ ] E2E Bash 실제 실행 (mock 금지)
+- [ ] E2E 전체 PASS + QA 보고서 생성
+- [ ] 추적성 검증 완료
 
 **QA 실패 시**: Step C부터 재실행 (최대 5회)
 

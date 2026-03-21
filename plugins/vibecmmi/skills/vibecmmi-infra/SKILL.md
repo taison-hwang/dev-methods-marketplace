@@ -274,3 +274,29 @@ docker compose ps
 - **헬스체크 필수**: 서비스가 ready 상태인지 확인 없이 다음 단계로 가지 않는다
 - **.env.test 분리**: 개발/테스트 환경 변수를 코드에 하드코딩하지 않는다
 - **인프라 변경 = 문서 갱신**: infra.md를 항상 최신으로 유지한다
+
+---
+
+## 실행 필수 규칙
+
+**이 스킬의 모든 단계는 Bash 도구로 실제 실행해야 한다.**
+"docker-compose.yml을 생성합니다"라고 설명만 하고 끝내는 것은 금지.
+
+### 반드시 실행해야 하는 Bash 명령어
+
+```bash
+# 1. Docker Compose 파일 생성 후 반드시 실행
+docker compose up -d
+
+# 2. 헬스체크 — 모든 서비스가 healthy인지 반드시 확인
+docker compose ps
+
+# 3. DB 마이그레이션 — 반드시 실행
+npx prisma migrate dev  # 또는 프로젝트에 맞는 마이그레이션 명령
+
+# 4. 연결 테스트 — 반드시 실행
+npx vitest run tests/setup/  # 또는 간단한 연결 확인 스크립트
+```
+
+**위 4개 명령어를 실행하지 않으면 인프라 준비는 미완료이다.**
+docker-compose.yml 파일만 작성하고 `docker compose up -d`를 실행하지 않는 것은 인프라 준비가 아니다.

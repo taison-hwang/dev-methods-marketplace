@@ -121,35 +121,101 @@ Spec의 Overview에서 도출한 핵심 사용자 여정(User Journey)을 처음
 - 네트워크 에러 시뮬레이션 (타임아웃 등)
 - 인증 없는 접근, 권한 없는 접근
 
-## QA 실행 워크플로우
+## QA 실행 워크플로우 (Bash 실제 실행 필수)
 
+**모든 단계를 Bash 도구로 실제 실행해야 한다. 설명만 하고 넘어가는 것은 금지.**
+
+### Step 1: 인프라 구동 확인 (Bash 실행 필수)
+
+```bash
+# 반드시 실행하여 출력 확인
+docker compose ps
 ```
-1. 전제 조건 확인
-   - docker compose ps → 모든 서비스 healthy
-   - VER/VAL 보고서 → 모든 Story PASS
-   - 빌드 → 성공
 
-2. 테스트 데이터 준비
-   - DB 시드 데이터 삽입
-   - 필요한 테스트 파일/이미지 준비
+**모든 서비스가 healthy가 아니면 E2E를 시작하지 않는다.**
+서비스가 구동되지 않은 경우:
 
-3. E2E 테스트 실행
-   - 실행 → 결과 수집
+```bash
+# 인프라 시작
+docker compose up -d
 
-4. 통합 테스트 실행
-   - Story 간 연동 테스트
-
-5. 사용자 시나리오 실행
-   - 핵심 여정 테스트
-
-6. 실패 시 처리
-   - 실패 항목 분석
-   - Developer에게 수정 요청 (구체적 에러 정보 전달)
-   - 수정 후 재실행 (최대 5회)
-   - 5회 실패 → 사용자에게 보고
-
-7. QA 보고서 생성
+# healthy 대기 (최대 30초)
+sleep 5 && docker compose ps
 ```
+
+### Step 2: 테스트 DB 초기화 + 시드 데이터 삽입 (Bash 실행 필수)
+
+E2E 테스트 전에 **깨끗한 DB 상태 + 테스트 데이터**를 준비한다.
+
+```bash
+# DB 초기화 (기존 테스트 데이터 정리)
+# Prisma 예시
+npx prisma migrate reset --force
+
+# 또는 수동 정리
+# psql -h localhost -U dev -d app_test -c "TRUNCATE ALL TABLES CASCADE"
+
+# 마이그레이션 적용
+npx prisma migrate dev
+
+# 시드 데이터 삽입
+npx prisma db seed
+# 또는: npx ts-node scripts/seed.ts
+# 또는: python manage.py loaddata fixtures/test_data.json
+```
+
+**시드 데이터에 포함해야 할 내용**:
+- E2E 시나리오에 필요한 사용자 계정 (테스트용)
+- AC에서 참조하는 기초 데이터 (상품, 카테고리 등)
+- 권한별 테스트 계정 (admin, user, guest 등)
+
+시드 스크립트가 없으면 **직접 생성**한다:
+
+```bash
+# 시드 파일 위치: scripts/seed.ts 또는 prisma/seed.ts
+# Contract의 타입 정의를 기반으로 테스트 데이터 생성
+```
+
+### Step 3: 앱 서버 구동 (Bash 실행 필수)
+
+E2E 테스트를 위해 애플리케이션 서버를 구동한다:
+
+```bash
+# 백그라운드로 앱 서버 시작
+npm run dev &
+# 또는: python manage.py runserver &
+# 또는: go run main.go &
+
+# 서버가 ready인지 확인 (health endpoint)
+sleep 3
+curl -s http://localhost:3000/health || curl -s http://localhost:3000/api/health
+```
+
+### Step 4: E2E 테스트 실행 (Bash 실행 필수)
+
+```bash
+# 실제 E2E 테스트 실행 — mock이 아닌 실제 인프라 연결
+# 환경 변수로 실제 DB/서비스 연결 정보 사용
+dotenv -e .env.test -- npx vitest run tests/e2e/
+# 또는: dotenv -e .env.test -- npx playwright test
+# 또는: dotenv -e .env.test -- pytest tests/e2e/
+```
+
+### Step 5: 결과 수집 + 정리
+
+```bash
+# 앱 서버 종료 (백그라운드 프로세스)
+kill %1 2>/dev/null || true
+
+# 테스트 후 DB 정리 (선택)
+# docker compose exec db psql -U dev -d app_test -c "TRUNCATE ..."
+```
+
+### Step 6: 실패 시 처리
+
+- 실패 항목 분석 → Developer에게 구체적 에러 전달
+- 수정 후 **Step 1부터 재실행** (최대 5회)
+- 5회 실패 → 사용자에게 보고
 
 ## QA 보고서
 
@@ -212,9 +278,31 @@ QA에서 발견된 문제가 VER/VAL에서 놓친 경우:
 - 어떤 AC가 단위 테스트에서는 통과하지만 E2E에서 실패하는지
 - mock과 실제 동작의 차이점
 
-## 금지 사항
+## 금지 사항 (절대 규칙)
 
-- E2E 테스트를 mock으로 대체하지 않는다 (실제 인프라 연결 필수)
-- 테스트를 실행하지 않고 보고서를 작성하지 않는다
-- 실패한 테스트를 무시하고 PASS 판정하지 않는다
-- 인프라가 구동되지 않은 상태에서 E2E를 실행하지 않는다
+1. **mock으로 E2E 대체 금지**: E2E 테스트에서 DB/API를 mock하면 E2E가 아니다. 반드시 `docker compose up -d`로 실제 인프라를 구동하고, 실제 DB에 연결하여 테스트한다.
+2. **테스트 미실행 후 보고서 작성 금지**: Bash로 테스트 명령어를 실제 실행한 출력(stdout/stderr)이 없으면 QA 보고서를 작성하지 않는다.
+3. **실패 무시 금지**: 실패한 테스트를 무시하고 PASS 판정하지 않는다.
+4. **인프라 미구동 상태에서 E2E 금지**: `docker compose ps` 출력에서 모든 서비스가 healthy가 아니면 E2E를 시작하지 않는다.
+5. **시드 데이터 없이 E2E 금지**: 빈 DB에서 E2E를 실행하면 대부분 실패한다. 반드시 시드 데이터를 삽입한 후 E2E를 실행한다.
+6. **MSW/nock 등 HTTP 모킹 라이브러리 사용 금지**: E2E에서는 실제 API 서버에 HTTP 요청을 보낸다. 모킹 라이브러리를 import하는 E2E 테스트 파일이 있으면 제거한다.
+
+### mock vs 실제 인프라 판별법
+
+E2E 테스트 파일에 다음이 있으면 **mock이다 — 금지**:
+
+```
+금지 패턴 (E2E에서 사용 불가):
+- import { setupServer } from 'msw/node'
+- import nock from 'nock'
+- vi.mock('...db...')
+- jest.mock('...api...')
+- SQLite in-memory (E2E에서)
+- fetch를 mock하는 모든 코드
+
+허용 패턴 (E2E에서 사용):
+- 실제 DB 연결 (PostgreSQL, MySQL, MongoDB 등)
+- 실제 HTTP 요청 (fetch, axios, supertest → 실제 서버)
+- docker compose로 구동된 서비스에 연결
+- .env.test의 실제 연결 정보 사용
+```
